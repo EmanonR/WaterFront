@@ -20,11 +20,25 @@ public class DialogueUI : MonoBehaviour
         dialoguePanel.SetActive(false);
 
         DialogueManager.NewLine += UpdateDialogue;
+        DialogueManager.DialogueStart += ShowDialogue;
+        DialogueManager.DialogueEnd += HideDialogue;
     }
 
     private void OnDestroy()
     {
         DialogueManager.NewLine -= UpdateDialogue;
+        DialogueManager.DialogueStart -= ShowDialogue;
+        DialogueManager.DialogueEnd -= HideDialogue;
+    }
+
+    void ShowDialogue()
+    {
+        dialoguePanel.SetActive(true);
+    }
+
+    void HideDialogue()
+    {
+        dialoguePanel.SetActive(false);
     }
 
     void UpdateDialogue(string name, string line)
