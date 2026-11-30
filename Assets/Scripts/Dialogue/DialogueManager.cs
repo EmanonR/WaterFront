@@ -30,19 +30,16 @@ public static class DialogueManager
         }
 
         DialogueStart?.Invoke();
+        NewLine?.Invoke(lines[currentLine].speakerName, lines[currentLine].speakerLine);
     }
 
-    public static void AdvanceDialogue(Conversation aConversation)
+    public static void AdvanceDialogue()
     {
-        //Start new dialogue if
-        if (lines.Count == 0 || lines[0].speakerLine != aConversation.Dialogues[0].lines[0])
-            StartDialogue(aConversation);
-
         //Next line in dialogue
         currentLine++;
 
         //End dialogue
-        if (currentLine > lines.Count)
+        if (currentLine >= lines.Count)
         {
             EndDialogue();
             return;
