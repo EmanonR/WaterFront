@@ -4,8 +4,8 @@ using UnityEngine;
 
 public static class DialogueManager
 {
+    public static bool inDialogue { get; private set; };
     static int currentLine;
-
     static List<DialogueLine> lines = new();
 
     public static event Action DialogueStart;
@@ -14,6 +14,7 @@ public static class DialogueManager
 
     public static void StartDialogue(Conversation conversation)
     {
+        inDialogue = true;
         currentLine = 0;
         lines.Clear();
 
@@ -54,6 +55,7 @@ public static class DialogueManager
 
     public static void EndDialogue()
     {
+        inDialogue = false;
         currentLine = 0;
         lines.Clear();
         DialogueEnd?.Invoke();
