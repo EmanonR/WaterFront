@@ -20,22 +20,16 @@ public class DialogueUI : MonoBehaviour
         dialoguePanel.SetActive(false);
 
         DialogueManager.NewLine += UpdateDialogue;
-        DialogueManager.NewName += UpdateName;
     }
 
     private void OnDestroy()
     {
         DialogueManager.NewLine -= UpdateDialogue;
-        DialogueManager.NewName -= UpdateName;
     }
 
-    void UpdateDialogue(string line)
+    void UpdateDialogue(string line, string name)
     {
         dialogueText.text = line;
-    }
-
-    void UpdateName(string name)
-    {
         nameText.text = name;
     }
 
