@@ -35,6 +35,9 @@ public static class DialogueManager
 
     public static void AdvanceDialogue()
     {
+        if (lines.Count == 0 || lines == null)
+            return;
+
         //Next line in dialogue
         currentLine++;
 

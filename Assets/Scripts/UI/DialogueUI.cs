@@ -27,7 +27,7 @@ public class DialogueUI : MonoBehaviour
         DialogueManager.NewLine -= UpdateDialogue;
     }
 
-    void UpdateDialogue(string line, string name)
+    void UpdateDialogue(string name, string line)
     {
         dialogueText.text = line;
         nameText.text = name;
