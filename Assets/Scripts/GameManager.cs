@@ -16,6 +16,17 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    private void Update()
+    {
+        if (DialogueManager.inDialogue)
+        {
+            if (InputManager.Instance.dialogueAdvanceKey.WasPressedThisFrame())
+            {
+                DialogueManager.AdvanceDialogue();
+            }
+        }
+    }
+
     public void DestroyMe()
     {
         Destroy(gameObject);
