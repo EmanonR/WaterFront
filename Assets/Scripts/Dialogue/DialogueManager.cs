@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class DialogueManager
 {
-    public static bool inDialogue { get; private set; };
+    public static bool inDialogue { get; private set; }
     static int currentLine;
     static List<DialogueLine> lines = new();
 
