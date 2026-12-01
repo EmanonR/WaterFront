@@ -13,8 +13,28 @@ MonoBehaviour:
   m_Name: Opening Sequence
   m_EditorClassIdentifier: Assembly-CSharp::Sequence
   steps:
+  - stepType: 3
+    conversation: {fileID: 0}
+    quest: {fileID: 0}
+    waitSeconds: 0
+    loadSceneInd: 0
   - stepType: 0
     conversation: {fileID: 11400000, guid: 621664f315bee9b42a535ceda1cbfdf8, type: 2}
     quest: {fileID: 0}
     waitSeconds: 0
     loadSceneInd: 0
+  - stepType: 1
+    conversation: {fileID: 0}
+    quest: {fileID: 11400000, guid: 0f9d56fdde1b01d429c95f14285e44c0, type: 2}
+    waitSeconds: 0
+    loadSceneInd: 0
+  - stepType: 2
+    conversation: {fileID: 0}
+    quest: {fileID: 0}
+    waitSeconds: 0
+    loadSceneInd: 0
+  - stepType: 5
+    conversation: {fileID: 0}
+    quest: {fileID: 0}
+    waitSeconds: 0
+    loadSceneInd: 2

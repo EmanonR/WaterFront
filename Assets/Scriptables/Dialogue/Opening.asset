@@ -12,15 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6b0b1f18ff8a4444a55598c24f74b78, type: 3}
   m_Name: Opening
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
-  Dialogue:
+  Dialogues:
   - speakerName: Rival
-    dialogue:
-    - Yo senpai~
-    - I caught you a cod this morning, filed and grilled like you want it~
+    lines:
+    - Senpai~! Guess what i caught for you this morning?
+    - A cod! And grilled~ like you love it~
   - speakerName: Senpai
-    dialogue:
-    - Thank you so much!
+    lines:
+    - ...Fish. nom
+    - Thank you. you're the best!
   - speakerName: MC
-    dialogue:
-    - I must'nt let her have him
-    - 
+    lines:
+    - (Who is she? Why is she touching him? Why is he SMILIING at her??)
+    - (A cod... A grilled- PATHETIC little cod)
+    - ()I'll bring him something better! Something BIGGER! A SALMON!!!)
+    - (She wont win! i SWEAR it on my horns!)
+  - speakerName: Senpai
+    lines:
+    - I could eat another one...
+  - speakerName: MC
+    lines:
+    - (Wait for me, senpai)
