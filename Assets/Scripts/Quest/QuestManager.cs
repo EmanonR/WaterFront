@@ -6,9 +6,11 @@ public class QuestManager : MonoBehaviour
 {
     public List<Quest> activeQuests;
     public List<Quest> finishedQuests;
+    public Quest trackedQuest;
 
     public static event Action<Quest> OnQuestCompleted; 
     public static event Action<Quest> OnQuestAdded; 
+    public static event Action<Quest> OnQuestTracked; 
 
     public static QuestManager Instance;
 
@@ -23,10 +25,22 @@ public class QuestManager : MonoBehaviour
         Instance = this;
     }
 
+    public void TrackQuest(Quest aQuest)
+    {
+        if (activeQuests.Contains(aQuest))
+        {
+            trackedQuest = aQuest;
+            OnQuestTracked?.Invoke(trackedQuest);
+        }
+    }
+
     public void AddQuest(Quest aQuest)
     {
         activeQuests.Add(aQuest);
         OnQuestAdded?.Invoke(aQuest);
+
+        if (trackedQuest == null)
+            TrackQuest(aQuest);
     }
 
     public void RemoveQuest(Quest aQuest)
@@ -78,5 +92,11 @@ public class QuestManager : MonoBehaviour
         activeQuests.Remove(aQuest);
         finishedQuests.Add(aQuest);
         OnQuestCompleted?.Invoke(aQuest);
+
+        if (!activeQuests.Contains(trackedQuest))
+        {
+            if (activeQuests.Count > 0)
+                TrackQuest(activeQuests[0]);
+        }
     }
 }
