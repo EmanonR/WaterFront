@@ -22,6 +22,7 @@ public class QuestUI : MonoBehaviour
         QuestManager.OnQuestTracked += Rebuild;
         QuestManager.OnQuestAdded += Rebuild;
         QuestManager.OnQuestCompleted += Rebuild;
+
         UpdateText(null);
         questTrackingMenu.SetActive(false);
     }
