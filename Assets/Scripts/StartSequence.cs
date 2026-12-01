@@ -4,9 +4,9 @@ public class StartSequence : MonoBehaviour
 {
     public Sequence sequence;
 
-    public bool autoRun { get; private set; }
+    [SerializeField] bool autoRun;
 
-    public bool canRun;
+    public bool canRun = true;
 
     private void Update()
     {

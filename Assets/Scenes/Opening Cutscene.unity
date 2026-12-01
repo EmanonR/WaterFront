@@ -298,7 +298,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartSequence
   sequence: {fileID: 11400000, guid: 7b630b7fdfb4c0e41bef7673b18abb6f, type: 2}
-  canRun: 0
+  autoRun: 1
+  canRun: 1
 --- !u!4 &1377044015
 Transform:
   m_ObjectHideFlags: 0
