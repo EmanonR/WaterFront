@@ -1,5 +1,4 @@
 using TMPro;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 public class QuestUI : MonoBehaviour
@@ -15,6 +14,7 @@ public class QuestUI : MonoBehaviour
     {
         QuestManager.OnQuestTracked += UpdateText;
         UpdateText(null);
+        questTrackingMenu.SetActive(false);
     }
 
     private void OnDestroy()
