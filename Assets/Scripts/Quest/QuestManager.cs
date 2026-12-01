@@ -47,16 +47,7 @@ public class QuestManager : MonoBehaviour
     {
         activeQuests.Remove(aQuest);
 
-        if (!activeQuests.Contains(trackedQuest))
-        {
-            if (activeQuests.Count > 0)
-                TrackQuest(activeQuests[0]);
-            else
-            {
-                trackedQuest = null;
-                OnQuestTracked?.Invoke(trackedQuest);
-            }
-        }
+        RefreshTracking();
     }
 
     public bool CanTurnIn(Quest aQuest)
@@ -104,6 +95,11 @@ public class QuestManager : MonoBehaviour
         finishedQuests.Add(aQuest);
         OnQuestCompleted?.Invoke(aQuest);
 
+        RefreshTracking();
+    }
+
+    void RefreshTracking()
+    {
         if (!activeQuests.Contains(trackedQuest))
         {
             if (activeQuests.Count > 0)
