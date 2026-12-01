@@ -17,6 +17,9 @@ public static class DialogueManager
         if (conversation == null)
             return;
 
+        if (conversation.Dialogues.Count == 0)
+            return;
+
         inDialogue = true;
         currentLine = 0;
         lines.Clear();
