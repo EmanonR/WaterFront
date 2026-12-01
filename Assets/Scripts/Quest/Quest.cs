@@ -6,5 +6,6 @@ public class Quest : ScriptableObject
 {
     public string displayName;
     public string description;
+    public Sprite icon;
     public List<Item> requireItems;
 }
