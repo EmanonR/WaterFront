@@ -34,22 +34,43 @@ public class QuestManager : MonoBehaviour
         activeQuests.Remove(aQuest);
     }
 
-    public bool TryTurnIn(Quest aQuest)
+    public bool CanTurnIn(Quest aQuest)
     {
-        bool has = true;
+        if (!activeQuests.Contains(aQuest)) 
+            return false;
 
-        foreach (Item item in aQuest.requireItems)
+        foreach (var item in aQuest.requireItems)
         {
-            if (!Inventory.Instance.HasItem(item))
-                has = false;
+            int counter = 0;
+            foreach (var item2 in aQuest.requireItems)
+            {
+                if (item2 == item)
+                    counter++;
+            }
+
+            int inBag = Inventory.Instance.GetAmount(item).Count;
+
+            if (inBag < counter)
+                return false;
         }
 
-        if (has)
+        return true;
+    }
+
+    public bool TryTurnIn(Quest aQuest)
+    {
+        bool can = CanTurnIn(aQuest);
+
+        if (can)
         {
+            foreach (var item in aQuest.requireItems)
+            {
+                Inventory.Instance.TryRemoveItem(item);
+            }
             CompleteQuest(aQuest);
         }
 
-        return has;
+        return can;
     }
 
     public void CompleteQuest(Quest aQuest)
