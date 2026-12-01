@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 public class QuestUI : MonoBehaviour
@@ -6,19 +7,33 @@ public class QuestUI : MonoBehaviour
     public TMP_Text questText;
     public TMP_Text questSubtext;
 
+    public GameObject questTrackingMenu;
+
+    bool menuOpen;
+
     private void Awake()
     {
-        //Subscribe to questmanager
         QuestManager.OnQuestTracked += UpdateText;
+        UpdateText(null);
     }
 
     private void OnDestroy()
     {
-        //Unsubscribe to questmanager
         QuestManager.OnQuestTracked -= UpdateText;
     }
 
-    //Function should feed in a quest object
+    private void Update()
+    {
+        if (InputManager.Instance.questMenuKey.WasPressedThisFrame())
+            ToggleMenu();
+    }
+
+    void ToggleMenu()
+    {
+        menuOpen = !menuOpen;
+        questTrackingMenu.SetActive(menuOpen);
+    }
+
     void UpdateText(Quest aQuest)
     {
         if (aQuest != null)
@@ -32,8 +47,11 @@ public class QuestUI : MonoBehaviour
         }
         else
         {
-            questText.text = "";
-            questSubtext.text = "";
+            if (questText != null)
+                questText.text = "";
+
+            if (questSubtext != null)
+                questSubtext.text = "";
         }
     }
 }

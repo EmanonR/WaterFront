@@ -4,15 +4,21 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
-    public InputAction castKey;
-    public InputAction inventoryKey;
-    public InputAction mapKey;
+    [Header("Basics")]
     public InputAction interactKey;
     public InputAction cancelKey;
+    public InputAction dialogueAdvanceKey;
+
+    [Header("Fishing")]
+    public InputAction castKey;
     public InputAction fishPullKey;
     public InputAction fishResistKey;
     public InputAction fishReleaseKey;
-    public InputAction dialogueAdvanceKey;
+
+    [Header("Menuing")]
+    public InputAction questMenuKey;
+    public InputAction inventoryKey;
+    public InputAction mapKey;
 
     public static InputManager Instance;
 
@@ -35,6 +41,7 @@ public class InputManager : MonoBehaviour
         fishResistKey.Enable();
         fishReleaseKey.Enable();
         dialogueAdvanceKey.Enable();
+        questMenuKey.Enable();
     }
 
     private void OnDestroy()
@@ -48,5 +55,6 @@ public class InputManager : MonoBehaviour
         fishResistKey.Disable();
         fishReleaseKey.Disable();
         dialogueAdvanceKey.Disable();
+        questMenuKey.Disable();
     }
 }

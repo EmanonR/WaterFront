@@ -153,60 +153,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5810e19bcd8c78747ac0e39cb43dbd9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  castKey:
-    m_Name: Cast Key
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 01cbef3a-0cd5-4dab-85f2-1a7c99070b55
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 66a3b49e-1f88-4f3c-865e-cb1f54743559
-      m_Path: <Keyboard>/z
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Cast Key
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  inventoryKey:
-    m_Name: Inventory Key
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 0be231f6-fb28-4317-aa3c-48c31f6c8b61
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 2ffcfb6a-636b-498e-84b9-db7768ef2798
-      m_Path: <Keyboard>/tab
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Inventory Key
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  mapKey:
-    m_Name: Map Key
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 3b5c563a-621e-4f1e-836d-3f7dacefc326
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 1899c6ff-8dd6-4df1-97ed-81a533f4040b
-      m_Path: <Keyboard>/m
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Map Key
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
   interactKey:
     m_Name: Interact Key
     m_Type: 0
@@ -240,6 +186,50 @@ MonoBehaviour:
       m_Processors: 
       m_Groups: 
       m_Action: Cancel Key
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  dialogueAdvanceKey:
+    m_Name: Dialogue Advance Key
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0a94c55d-bd29-4f4b-b977-50c908a172c6
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 9c169c36-1269-4f56-b05c-3c51f522fb0a
+      m_Path: <Keyboard>/z
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Dialogue Advance Key
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 582ce5fe-c626-4c9e-a397-276bb9f4572f
+      m_Path: <Mouse>/leftButton
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Dialogue Advance Key
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  castKey:
+    m_Name: Cast Key
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 01cbef3a-0cd5-4dab-85f2-1a7c99070b55
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 66a3b49e-1f88-4f3c-865e-cb1f54743559
+      m_Path: <Keyboard>/z
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Cast Key
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
@@ -297,29 +287,57 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
-  dialogueAdvanceKey:
-    m_Name: Dialogue Advance Key
+  questMenuKey:
+    m_Name: Quest Menu Key
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 0a94c55d-bd29-4f4b-b977-50c908a172c6
+    m_Id: 62c3c7ee-b4e7-4812-a9a5-492bfb4a1cf6
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: 9c169c36-1269-4f56-b05c-3c51f522fb0a
-      m_Path: <Keyboard>/z
+      m_Id: 9fb01f15-135b-410a-8d9c-cd5a0e38024e
+      m_Path: <Keyboard>/q
       m_Interactions: 
       m_Processors: 
       m_Groups: 
-      m_Action: Dialogue Advance Key
+      m_Action: Quest Menu Key
       m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  inventoryKey:
+    m_Name: Inventory Key
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0be231f6-fb28-4317-aa3c-48c31f6c8b61
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
     - m_Name: 
-      m_Id: 582ce5fe-c626-4c9e-a397-276bb9f4572f
-      m_Path: <Mouse>/leftButton
+      m_Id: 2ffcfb6a-636b-498e-84b9-db7768ef2798
+      m_Path: <Keyboard>/tab
       m_Interactions: 
       m_Processors: 
       m_Groups: 
-      m_Action: Dialogue Advance Key
+      m_Action: Inventory Key
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  mapKey:
+    m_Name: Map Key
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 3b5c563a-621e-4f1e-836d-3f7dacefc326
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 1899c6ff-8dd6-4df1-97ed-81a533f4040b
+      m_Path: <Keyboard>/m
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Map Key
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
