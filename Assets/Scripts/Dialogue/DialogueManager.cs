@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 public static class DialogueManager
 {
@@ -34,6 +33,12 @@ public static class DialogueManager
             {
                 lines.Add(new DialogueLine(name, line));
             }
+        }
+
+        if (lines.Count == 0)
+        {
+            EndDialogue();
+            return;
         }
 
         DialogueStart?.Invoke();

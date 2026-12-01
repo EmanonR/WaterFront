@@ -34,6 +34,24 @@ public class QuestManager : MonoBehaviour
         activeQuests.Remove(aQuest);
     }
 
+    public bool TryTurnIn(Quest aQuest)
+    {
+        bool has = true;
+
+        foreach (Item item in aQuest.requireItems)
+        {
+            if (!Inventory.Instance.HasItem(item))
+                has = false;
+        }
+
+        if (has)
+        {
+            CompleteQuest(aQuest);
+        }
+
+        return has;
+    }
+
     public void CompleteQuest(Quest aQuest)
     {
         activeQuests.Remove(aQuest);

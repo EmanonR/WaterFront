@@ -63,4 +63,17 @@ public class Inventory : MonoBehaviour
 
         return false;
     }
+
+    public List<InventoryItem> GetAmount(Item template)
+    {
+        List<InventoryItem> list = new();
+
+        foreach(InventoryItem item in items)
+        {
+            if (item.item == template)
+                list.Add(item);
+        }
+
+        return list;
+    }
 }
