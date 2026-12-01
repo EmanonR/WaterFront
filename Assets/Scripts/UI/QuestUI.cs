@@ -19,6 +19,9 @@ public class QuestUI : MonoBehaviour
     private void Awake()
     {
         QuestManager.OnQuestTracked += UpdateText;
+        QuestManager.OnQuestTracked += Rebuild;
+        QuestManager.OnQuestAdded += Rebuild;
+        QuestManager.OnQuestCompleted += Rebuild;
         UpdateText(null);
         questTrackingMenu.SetActive(false);
     }
@@ -26,12 +29,21 @@ public class QuestUI : MonoBehaviour
     private void OnDestroy()
     {
         QuestManager.OnQuestTracked -= UpdateText;
+        QuestManager.OnQuestTracked -= Rebuild;
+        QuestManager.OnQuestAdded -= Rebuild;
+        QuestManager.OnQuestCompleted -= Rebuild;
     }
 
     private void Update()
     {
         if (InputManager.Instance.questMenuKey.WasPressedThisFrame())
             ToggleMenu();
+    }
+
+    void Rebuild(Quest aQuest)
+    {
+        if (menuOpen)
+            BuildQuestList();
     }
 
     void ClearUI()
