@@ -1,12 +1,18 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class QuestUI : MonoBehaviour
 {
-    public TMP_Text questText;
-    public TMP_Text questSubtext;
+    [SerializeField] TMP_Text questText;
+    [SerializeField] TMP_Text questSubtext;
 
-    public GameObject questTrackingMenu;
+    [SerializeField] GameObject questTrackingMenu;
+    [SerializeField] GameObject questlistParent;
+    [SerializeField] GameObject questlistPrefab;
+
+    List<GameObject> questEntries = new();
 
     bool menuOpen;
 
@@ -28,10 +34,40 @@ public class QuestUI : MonoBehaviour
             ToggleMenu();
     }
 
+    void ClearUI()
+    {
+        foreach (var slot in questEntries)
+            Destroy(slot);
+
+        questEntries.Clear();
+    }
+
+    void BuildQuestList()
+    {
+        ClearUI();
+
+        foreach (var quest in QuestManager.Instance.activeQuests)
+        {
+            GameObject newQuest = Instantiate(questlistPrefab, questlistParent.transform);
+
+            newQuest.GetComponent<QuestEntry>().SetQuest(quest);
+            newQuest.GetComponent<QuestEntry>().UpdateUI(QuestManager.Instance.trackedQuest == quest);
+
+            newQuest.GetComponent<Button>().onClick.AddListener(() => QuestManager.Instance.TrackQuest(quest));
+
+            questEntries.Add(newQuest);
+        }
+    }
+
     void ToggleMenu()
     {
         menuOpen = !menuOpen;
         questTrackingMenu.SetActive(menuOpen);
+
+        if (menuOpen)
+            BuildQuestList();
+        else
+            ClearUI();
     }
 
     void UpdateText(Quest aQuest)

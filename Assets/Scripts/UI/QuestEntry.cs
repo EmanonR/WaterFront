@@ -20,7 +20,7 @@ public class QuestEntry : MonoBehaviour
         trackedGraphic.SetActive(tracked);
     }
 
-    public void UpdateQuest(Quest aQuest)
+    public void SetQuest(Quest aQuest)
     {
         myQuest = aQuest;
     }
