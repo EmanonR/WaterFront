@@ -84,6 +84,25 @@ public class SequenceRunner : MonoBehaviour
                 SceneManager.LoadScene(step.loadSceneInd);
                 break;
 
+            case SequenceStep.StepType.AddTime:
+                TimeManager.Instance.AddTime(step.timeSkipped);
+                break;
+
+            case SequenceStep.StepType.GiveItem:
+                for (int i = 0; i < step.itemAmount; i++)
+                {
+                    Inventory.Instance.AddItem(new (step.item, step.itemSize));
+                }
+                break;
+
+            case SequenceStep.StepType.TakeItem:
+                for (int i = 0; i < step.itemAmount; i++)
+                {
+                    Inventory.Instance.TryRemoveItem(step.item);
+                }
+                break;
+
+
             default:
                 break;
         }

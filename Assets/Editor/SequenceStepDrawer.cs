@@ -21,6 +21,10 @@ public class SequenceStepDrawer : PropertyDrawer
         SerializedProperty quest = property.FindPropertyRelative("quest");
         SerializedProperty waitSeconds = property.FindPropertyRelative("waitSeconds");
         SerializedProperty loadSceneInd = property.FindPropertyRelative("loadSceneInd");
+        SerializedProperty item = property.FindPropertyRelative("item");
+        SerializedProperty itemSize = property.FindPropertyRelative("itemSize");
+        SerializedProperty itemAmount = property.FindPropertyRelative("itemAmount");
+        SerializedProperty timeSkipped = property.FindPropertyRelative("timeSkipped");
 
         var type = (StepType)stepType.enumValueIndex;
 
@@ -65,6 +69,21 @@ public class SequenceStepDrawer : PropertyDrawer
             case StepType.LoadScene:
                 EditorGUI.PropertyField(line, loadSceneInd);
                 break;
+            case StepType.AddTime:
+                EditorGUI.PropertyField(line, timeSkipped);
+                break;
+            case StepType.GiveItem:
+                EditorGUI.PropertyField(line, item);
+                line.y += step;
+                EditorGUI.PropertyField(line, itemSize);
+                line.y += step;
+                EditorGUI.PropertyField(line, itemAmount); 
+                break;
+            case StepType.TakeItem:
+                EditorGUI.PropertyField(line, item);
+                line.y += step;
+                EditorGUI.PropertyField(line, itemAmount);
+                break;
             default:
                 break;
         }
@@ -95,6 +114,14 @@ public class SequenceStepDrawer : PropertyDrawer
         else if (type == StepType.TurnInQuest)
         {
             height += 3 * (spacing + lineHeight);
+        }
+        else if (type == StepType.GiveItem)
+        {
+            height += 3 * (spacing + lineHeight);
+        }
+        else if (type == StepType.TakeItem)
+        {
+            height += 2 * (spacing + lineHeight);
         }
         else if (HasField(type))
         {

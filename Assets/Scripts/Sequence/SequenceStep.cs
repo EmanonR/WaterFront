@@ -8,7 +8,12 @@ public class SequenceStep
     public List<Dialogue> dialogue = new();
     public List<ChoiceOption> choices = new();
     public float waitSeconds;
+    public float timeSkipped;
     public int loadSceneInd;
+
+    public Item item;
+    public FishSize itemSize;
+    public int itemAmount;
 
     public Quest quest;
     public Sequence questTurnInSuccess;
@@ -23,7 +28,10 @@ public class SequenceStep
         StartClock,
         StopClock,
         Wait,
-        LoadScene
+        LoadScene,
+        AddTime,
+        GiveItem,
+        TakeItem
     }
 
 
