@@ -46,7 +46,7 @@ public class SequenceRunner : MonoBehaviour
         switch (step.stepType)
         {
             case SequenceStep.StepType.Dialogue:
-                DialogueManager.StartDialogue(step.conversation);
+                DialogueManager.StartDialogue(step.dialogue);
                 yield return new WaitUntil(() => !DialogueManager.inDialogue);
                 break;
             case SequenceStep.StepType.GiveQuest:

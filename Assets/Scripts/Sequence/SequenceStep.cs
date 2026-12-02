@@ -1,8 +1,11 @@
+using System.Collections.Generic;
+using UnityEngine;
+
 [System.Serializable]
 public class SequenceStep
 {
-    public StepType stepType;
-    public Conversation conversation;
+    public StepType stepType; 
+    public List<Dialogue> dialogue = new();
     public Quest quest;
     public float waitSeconds;
     public int loadSceneInd;
@@ -15,5 +18,14 @@ public class SequenceStep
         StopClock,
         Wait,
         LoadScene
+    }
+
+
+    [System.Serializable]
+    public class Dialogue
+    {
+        public string speakerName;
+        [TextArea(2, 5)]
+        public List<string> lines = new();
     }
 }

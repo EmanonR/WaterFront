@@ -14,26 +14,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sequence
   steps:
   - stepType: 3
+    dialogue: []
     conversation: {fileID: 0}
     quest: {fileID: 0}
     waitSeconds: 0
     loadSceneInd: 0
   - stepType: 0
+    dialogue:
+    - speakerName: Rival
+      lines:
+      - Senpai~! Guess what i caught for you this morning?
+      - A cod! And grilled~ like you love it~
+    - speakerName: Senpai
+      lines:
+      - ...Fish. nom
+      - Thank you. you're the best!
+    - speakerName: MC
+      lines:
+      - (Who is she? Why is she touching him? Why is he SMILIING at her??)
+      - (A cod... A grilled- PATHETIC little cod)
+      - (I'll bring him something better! Something BIGGER! A SALMON!!!)
+      - (She wont win! i SWEAR it on my horns!)
+    - speakerName: Senpai
+      lines:
+      - I could eat another one...
+    - speakerName: MC
+      lines:
+      - (Wait for me, senpai)
     conversation: {fileID: 11400000, guid: 621664f315bee9b42a535ceda1cbfdf8, type: 2}
     quest: {fileID: 0}
     waitSeconds: 0
     loadSceneInd: 0
   - stepType: 1
+    dialogue: []
     conversation: {fileID: 0}
     quest: {fileID: 11400000, guid: 0f9d56fdde1b01d429c95f14285e44c0, type: 2}
     waitSeconds: 0
     loadSceneInd: 0
   - stepType: 2
+    dialogue: []
     conversation: {fileID: 0}
     quest: {fileID: 0}
     waitSeconds: 0
     loadSceneInd: 0
   - stepType: 5
+    dialogue: []
     conversation: {fileID: 0}
     quest: {fileID: 0}
     waitSeconds: 0

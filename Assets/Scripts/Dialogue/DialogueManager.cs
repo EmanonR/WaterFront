@@ -11,27 +11,20 @@ public static class DialogueManager
     public static event Action DialogueEnd;
     public static event Action<string, string> NewLine;
 
-    public static void StartDialogue(Conversation conversation)
+    public static void StartDialogue(List<SequenceStep.Dialogue> blocks)
     {
-        if (conversation == null)
-            return;
-
-        if (conversation.Dialogues.Count == 0)
+        if (blocks == null || blocks.Count == 0)
             return;
 
         inDialogue = true;
         currentLine = 0;
         lines.Clear();
 
-        foreach (Dialogue dialogue in conversation.Dialogues)
+        foreach (SequenceStep.Dialogue block in blocks)
         {
-            string name = "";
-
-            name = dialogue.speakerName;
-
-            foreach (var line in dialogue.lines)
+            foreach (string line in block.lines)
             {
-                lines.Add(new DialogueLine(name, line));
+                lines.Add(new DialogueLine(block.speakerName, line));
             }
         }
 
