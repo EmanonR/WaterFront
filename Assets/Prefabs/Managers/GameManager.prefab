@@ -3100,11 +3100,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5010984226529051005}
-  - {fileID: 3238749347428159005}
   - {fileID: 7161321783251241006}
-  - {fileID: 849214627487547980}
-  - {fileID: 8838949409794754004}
   - {fileID: 6811583126883332176}
+  - {fileID: 3238749347428159005}
+  - {fileID: 8838949409794754004}
+  - {fileID: 849214627487547980}
   m_Father: {fileID: 3017232606983433994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
