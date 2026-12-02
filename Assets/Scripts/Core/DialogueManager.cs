@@ -11,13 +11,22 @@ public static class DialogueManager
     public static event Action DialogueEnd;
     public static event Action<string, string> NewLine;
     public static event Action<List<SequenceStep.ChoiceOption>> displayChoices;
+    public static int chosenIndex = -1;
+    public static event Action ChoiceMade;
+
+    public static void Choose(int index)
+    {
+        chosenIndex = index;
+        ChoiceMade?.Invoke();
+    }
 
     public static void DisplayChoices(List<SequenceStep.ChoiceOption> choices)
     {
         if (choices == null || choices.Count == 0)
             return;
 
-        displayChoices(choices);
+        chosenIndex = -1;
+        displayChoices?.Invoke(choices);
     }
 
     public static void StartDialogue(List<SequenceStep.Dialogue> blocks)

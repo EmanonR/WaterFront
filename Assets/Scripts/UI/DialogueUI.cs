@@ -23,6 +23,8 @@ public class DialogueUI : MonoBehaviour
         DialogueManager.NewLine += UpdateDialogue;
         DialogueManager.DialogueStart += ShowDialogue;
         DialogueManager.DialogueEnd += HideDialogue;
+        DialogueManager.displayChoices += DisplayChoices;
+        DialogueManager.ChoiceMade += RemoveChoices;
     }
 
     private void OnDestroy()
@@ -30,6 +32,8 @@ public class DialogueUI : MonoBehaviour
         DialogueManager.NewLine -= UpdateDialogue;
         DialogueManager.DialogueStart -= ShowDialogue;
         DialogueManager.DialogueEnd -= HideDialogue;
+        DialogueManager.displayChoices -= DisplayChoices;
+        DialogueManager.ChoiceMade -= RemoveChoices;
     }
 
     void ShowDialogue()
@@ -48,8 +52,7 @@ public class DialogueUI : MonoBehaviour
         nameText.text = name;
     }
 
-    //replace string (most likely)
-    void DisplayChoices(List<SequenceStep.ChoiceOption> choices)
+    void RemoveChoices()
     {
         foreach (var obj in choiceList)
         {
@@ -57,11 +60,16 @@ public class DialogueUI : MonoBehaviour
         }
 
         choiceList.Clear();
+    }
 
-        foreach (var choice in choices)
+    void DisplayChoices(List<SequenceStep.ChoiceOption> choices)
+    {
+        RemoveChoices();
+
+        for (int i = 0; i < choices.Count; i++)
         {
             GameObject obj = Instantiate(choicePrefab, choiceParent.transform);
-            obj.GetComponent<DialogueOption>().SetText(choice.text);
+            obj.GetComponent<DialogueOption>().SetText(choices[i].text, i);
             choiceList.Add(obj);
         }
     }
