@@ -24,3 +24,25 @@ MonoBehaviour:
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
+  - stepType: 5
+    dialogue:
+    - speakerName: 
+      lines:
+      - GOOD END
+    choices: []
+    waitSeconds: 0
+    loadSceneInd: 0
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
+  - stepType: 7
+    dialogue:
+    - speakerName: 
+      lines:
+      - GOOD END
+    choices: []
+    waitSeconds: 0
+    loadSceneInd: 0
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
