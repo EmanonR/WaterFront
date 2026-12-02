@@ -266,7 +266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   fishingState: 0
-  fight: {fileID: 0}
+  fight: {fileID: 8330584491562612982}
 --- !u!114 &8330584491562612982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,7 +290,7 @@ MonoBehaviour:
   fishCaptureProg: 0
   playerState: 0
   fishState: 0
-  playerSprite: {fileID: 0}
+  playerSprite: {fileID: 659642195135342053}
   fish: {fileID: 0}
   fishSize: 0
 --- !u!1 &2241655016683421929
@@ -525,7 +525,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7491582570838378151
 Transform:
   m_ObjectHideFlags: 0

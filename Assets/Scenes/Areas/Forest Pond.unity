@@ -151,6 +151,7 @@ MonoBehaviour:
   fishInArea:
   - {fileID: 11400000, guid: d9fa18dece5b0c7409e7967c3bd6e948, type: 2}
   - {fileID: 11400000, guid: 48f9d0ce01638844d820ed850e7bea8a, type: 2}
+  areaCanvas: {fileID: 1807932034}
 --- !u!4 &2541682
 Transform:
   m_ObjectHideFlags: 0
@@ -449,17 +450,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 535594844}
   m_CullTransparentMesh: 1
---- !u!114 &705960347 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 659642195135342053, guid: ea67e95df43628e4c877e1e7a495f8b9, type: 3}
-  m_PrefabInstance: {fileID: 2818873642029261676}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab13cdfe5ca58174297062c460c97b4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &1567379963
 GameObject:
   m_ObjectHideFlags: 0
@@ -691,10 +681,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8330584491562612982, guid: ea67e95df43628e4c877e1e7a495f8b9, type: 3}
-      propertyPath: playerSprite
-      value: 
-      objectReference: {fileID: 705960347}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -27,6 +27,7 @@ public class FishFight : MonoBehaviour
     [SerializeField] AnimatorHandler playerSprite;
 
     public static event Action<FishFightResult> OnFightEnd;
+    public static event Action OnFightStart;
 
     public Fish fish;
     public FishSize fishSize;
@@ -60,6 +61,8 @@ public class FishFight : MonoBehaviour
     {
         inFight = true;
         FightObject.SetActive(true);
+        OnFightStart?.Invoke();
+
         fish = incoming;
         Array sizes = Enum.GetValues(typeof(FishSize));
         fishSize = (FishSize)sizes.GetValue(UnityEngine.Random.Range(0, sizes.Length));

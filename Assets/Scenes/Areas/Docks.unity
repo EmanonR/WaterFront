@@ -151,6 +151,7 @@ MonoBehaviour:
   fishInArea:
   - {fileID: 11400000, guid: 9219d2e0ffef93d4189aafd51a02e7c1, type: 2}
   - {fileID: 11400000, guid: dfbe2eb321254594e848eeffd4b82b38, type: 2}
+  areaCanvas: {fileID: 1113816326}
 --- !u!4 &2541682
 Transform:
   m_ObjectHideFlags: 0
