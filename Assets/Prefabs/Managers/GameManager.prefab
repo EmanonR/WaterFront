@@ -238,7 +238,7 @@ MonoBehaviour:
   m_ChildAlignment: 4
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 50, y: 50}
+  m_CellSize: {x: 125, y: 125}
   m_Spacing: {x: 5, y: 5}
   m_Constraint: 1
   m_ConstraintCount: 4
@@ -1511,8 +1511,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 697.95416, y: -388.81512}
-  m_SizeDelta: {x: 523.8121, y: 302.53}
+  m_AnchoredPosition: {x: 697.95416, y: -407.3575}
+  m_SizeDelta: {x: 523.8121, y: 265.4453}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3051621873052032144
 GameObject:
@@ -1974,24 +1974,6 @@ MonoBehaviour:
       m_Processors: 
       m_Groups: 
       m_Action: Dialogue Advance Key
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  castKey:
-    m_Name: Cast Key
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 01cbef3a-0cd5-4dab-85f2-1a7c99070b55
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 66a3b49e-1f88-4f3c-865e-cb1f54743559
-      m_Path: <Keyboard>/z
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Cast Key
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
