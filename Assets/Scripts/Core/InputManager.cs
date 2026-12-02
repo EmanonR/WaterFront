@@ -10,7 +10,6 @@ public class InputManager : MonoBehaviour
     public InputAction dialogueAdvanceKey;
 
     [Header("Fishing")]
-    public InputAction castKey;
     public InputAction fishPullKey;
     public InputAction fishResistKey;
     public InputAction fishReleaseKey;
@@ -32,7 +31,6 @@ public class InputManager : MonoBehaviour
 
         Instance = this;
 
-        castKey.Enable();
         inventoryKey.Enable();
         mapKey.Enable();
         interactKey.Enable();
@@ -46,7 +44,6 @@ public class InputManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        castKey.Disable();
         inventoryKey.Disable();
         mapKey.Disable();
         interactKey.Disable();

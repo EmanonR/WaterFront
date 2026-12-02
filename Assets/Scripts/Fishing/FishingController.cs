@@ -32,11 +32,6 @@ public class FishingController : MonoBehaviour
         switch (fishingState)
         {
             case FishingState.Idle:
-                if (InputManager.Instance.castKey.WasPressedThisFrame())
-                {
-                    print("You cast your line");
-                    StartFishing();
-                }
                 break;
             case FishingState.Waiting:
                 Waiting();
@@ -54,7 +49,7 @@ public class FishingController : MonoBehaviour
 
     void Waiting()
     {
-        if (InputManager.Instance.castKey.WasPressedThisFrame())
+        if (InputManager.Instance.cancelKey.WasPressedThisFrame())
         {
             print("Cancel fishing");
             CancelFishing();
@@ -74,6 +69,9 @@ public class FishingController : MonoBehaviour
 
     public void StartFishing()
     {
+        if (fishingState != FishingState.Idle) 
+            return;
+
         print("Cast line!");
         timer = UnityEngine.Random.Range(1f, 2f);
         fishingState = FishingState.Waiting;
