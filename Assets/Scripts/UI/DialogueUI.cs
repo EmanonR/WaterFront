@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DialogueUI : MonoBehaviour
 {
@@ -48,7 +49,7 @@ public class DialogueUI : MonoBehaviour
     }
 
     //replace string (most likely)
-    void DisplayChoices(List<string> choices)
+    void DisplayChoices(List<SequenceStep.ChoiceOption> choices)
     {
         foreach (var obj in choiceList)
         {
@@ -60,7 +61,7 @@ public class DialogueUI : MonoBehaviour
         foreach (var choice in choices)
         {
             GameObject obj = Instantiate(choicePrefab, choiceParent.transform);
-            obj.GetComponent<DialogueOption>().SetText(choice);
+            obj.GetComponent<DialogueOption>().SetText(choice.text);
             choiceList.Add(obj);
         }
     }

@@ -49,6 +49,9 @@ public class SequenceRunner : MonoBehaviour
                 DialogueManager.StartDialogue(step.dialogue);
                 yield return new WaitUntil(() => !DialogueManager.inDialogue);
                 break;
+            case SequenceStep.StepType.Choice:
+                DialogueManager.DisplayChoices(step.choices);
+                break;
             case SequenceStep.StepType.GiveQuest:
                 QuestManager.Instance.AddQuest(step.quest);
                 break;

@@ -10,6 +10,15 @@ public static class DialogueManager
     public static event Action DialogueStart;
     public static event Action DialogueEnd;
     public static event Action<string, string> NewLine;
+    public static event Action<List<SequenceStep.ChoiceOption>> displayChoices;
+
+    public static void DisplayChoices(List<SequenceStep.ChoiceOption> choices)
+    {
+        if (choices == null || choices.Count == 0)
+            return;
+
+        displayChoices(choices);
+    }
 
     public static void StartDialogue(List<SequenceStep.Dialogue> blocks)
     {
