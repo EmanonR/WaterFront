@@ -66,10 +66,8 @@ public class SequenceStepDrawer : PropertyDrawer
         float lineHeight = EditorGUIUtility.singleLineHeight;
         float spacing = EditorGUIUtility.standardVerticalSpacing;
 
-        // header + type dropdown
         float height = lineHeight * 2 + spacing;
 
-        // the field under it, if any
         if (type == StepType.Dialogue)
         {
             SerializedProperty dialogue = property.FindPropertyRelative("dialogue");
