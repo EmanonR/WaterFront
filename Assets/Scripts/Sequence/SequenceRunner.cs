@@ -30,16 +30,6 @@ public class SequenceRunner : MonoBehaviour
         StartCoroutine(RunSequence(sequence));
     }
 
-    IEnumerator RunSequence(Sequence sequence)
-    {
-        foreach (var step in sequence.steps)
-        {
-            yield return RunStep(step);
-        }
-
-        isRunning = false;
-    }
-
     IEnumerator RunStep(SequenceStep step)
     {
 
@@ -49,26 +39,65 @@ public class SequenceRunner : MonoBehaviour
                 DialogueManager.StartDialogue(step.dialogue);
                 yield return new WaitUntil(() => !DialogueManager.inDialogue);
                 break;
+
             case SequenceStep.StepType.Choice:
                 DialogueManager.DisplayChoices(step.choices);
+                yield return new WaitUntil(() => DialogueManager.chosenIndex != -1);
+
+                Sequence next = step.choices[DialogueManager.chosenIndex].next;
+                if (next != null)
+                    yield return RunSteps(next);
                 break;
+
             case SequenceStep.StepType.GiveQuest:
                 QuestManager.Instance.AddQuest(step.quest);
                 break;
+
+            case SequenceStep.StepType.TurnInQuest:
+                bool success = QuestManager.Instance.TryTurnIn(step.quest);
+
+                if (success)
+                {
+                    if (step.questTurnInSuccess != null)
+                        yield return RunSteps(step.questTurnInSuccess);
+                }
+                else
+                {
+                    if (step.questTurnInFail != null)
+                        yield return RunSteps(step.questTurnInFail);
+                }
+                break;
+
             case SequenceStep.StepType.StartClock:
                 TimeManager.Instance.ResumeTime();
                 break;
+
             case SequenceStep.StepType.StopClock:
                 TimeManager.Instance.StopTime();
                 break;
+
             case SequenceStep.StepType.Wait:
                 yield return new WaitForSeconds(step.waitSeconds);
                 break;
+
             case SequenceStep.StepType.LoadScene:
                 SceneManager.LoadScene(step.loadSceneInd);
                 break;
+
             default:
                 break;
         }
+    }
+
+    IEnumerator RunSequence(Sequence sequence)
+    {
+        yield return RunSteps(sequence);
+        isRunning = false;
+    }
+
+    IEnumerator RunSteps(Sequence sequence)
+    {
+        foreach (var step in sequence.steps)
+            yield return RunStep(step);
     }
 }
