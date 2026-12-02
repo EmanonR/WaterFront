@@ -15,6 +15,9 @@ public class SequenceStepDrawer : PropertyDrawer
 
         SerializedProperty stepType = property.FindPropertyRelative("stepType");
         SerializedProperty dialogue = property.FindPropertyRelative("dialogue");
+        SerializedProperty choices = property.FindPropertyRelative("choices");
+        SerializedProperty questTurnInSuccess = property.FindPropertyRelative("questTurnInSuccess"); 
+        SerializedProperty questTurnInFail = property.FindPropertyRelative("questTurnInFail");
         SerializedProperty quest = property.FindPropertyRelative("quest");
         SerializedProperty waitSeconds = property.FindPropertyRelative("waitSeconds");
         SerializedProperty loadSceneInd = property.FindPropertyRelative("loadSceneInd");
@@ -38,8 +41,19 @@ public class SequenceStepDrawer : PropertyDrawer
                 Rect listRect = new Rect(line.x, line.y, line.width, EditorGUI.GetPropertyHeight(dialogue, true));
                 EditorGUI.PropertyField(listRect, dialogue, true);
                 break;
+            case StepType.Choice:
+                Rect choiceRect = new Rect(line.x, line.y, line.width, EditorGUI.GetPropertyHeight(choices, true));
+                EditorGUI.PropertyField(choiceRect, choices, true);
+                break;
             case StepType.GiveQuest:
                 EditorGUI.PropertyField(line, quest);
+                break;
+            case StepType.TurnInQuest:
+                EditorGUI.PropertyField(line, quest);
+                line.y += step;
+                EditorGUI.PropertyField(line, questTurnInSuccess);
+                line.y += step;
+                EditorGUI.PropertyField(line, questTurnInFail);
                 break;
             case StepType.StartClock:
                 break;
@@ -73,6 +87,15 @@ public class SequenceStepDrawer : PropertyDrawer
             SerializedProperty dialogue = property.FindPropertyRelative("dialogue");
             height += spacing + EditorGUI.GetPropertyHeight(dialogue, true);
         }
+        else if (type == StepType.Choice)
+        {
+            SerializedProperty choices = property.FindPropertyRelative("choices");
+            height += spacing + EditorGUI.GetPropertyHeight(choices, true);
+        }
+        else if (type == StepType.TurnInQuest)
+        {
+            height += 3 * (spacing + lineHeight);
+        }
         else if (HasField(type))
         {
             height += spacing + lineHeight;
@@ -95,9 +118,17 @@ public class SequenceStepDrawer : PropertyDrawer
                     text += ": " + firstSpeaker + " (" + dialogue.arraySize + ")";
                 }
                 break;
+            case StepType.Choice:
+                SerializedProperty choices = property.FindPropertyRelative("choices");
+                text += ": " + choices.arraySize + " options";
+                break;
             case StepType.GiveQuest:
                 var q = property.FindPropertyRelative("quest").objectReferenceValue;
                 if (q != null) text += ": " + q.name;
+                break;
+            case StepType.TurnInQuest:
+                var qt = property.FindPropertyRelative("quest").objectReferenceValue;
+                if (qt != null) text += ": " + qt.name;
                 break;
             case StepType.Wait:
                 text += ": " + property.FindPropertyRelative("waitSeconds").floatValue + "s";
