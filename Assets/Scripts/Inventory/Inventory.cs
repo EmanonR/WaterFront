@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 public class Inventory : MonoBehaviour
 {
@@ -25,8 +26,34 @@ public class Inventory : MonoBehaviour
         return inventoryLimit - items.Count;
     }
 
+    public InventoryItem FindItem(InventoryItem item)
+    {
+        InventoryItem existing = null;
+        foreach (var i in items)
+        {
+            if (i.item == item.item)
+            {
+                existing = i;
+                break;
+            }
+        }
+
+        return existing;
+    }
+
     public void AddItem(InventoryItem item)
     {
+        if (item.item.stackable)
+        {
+            InventoryItem existing = FindItem(item);
+
+            if (existing != null)
+            {
+                existing.count += item.count;
+                return;
+            }
+        }
+
         if (items.Count >= inventoryLimit) 
         {
             return;
@@ -45,12 +72,24 @@ public class Inventory : MonoBehaviour
         {
             if (item.item == template)
             {
-                RemoveItem(item);
+                item.count--;
+                if (item.count <= 0)
+                    RemoveItem(item);
                 return true;
             }
         }
-
         return false;
+    }
+
+    public int CountOf(Item template)
+    {
+        int total = 0;
+        foreach (InventoryItem item in items)
+        {
+            if (item.item == template)
+                total += item.count;
+        }
+        return total;
     }
 
     public bool HasItem(Item template)

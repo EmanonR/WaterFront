@@ -163,6 +163,15 @@ public class SequenceStepDrawer : PropertyDrawer
             case StepType.LoadScene:
                 text += ": " + property.FindPropertyRelative("loadSceneInd").intValue;
                 break;
+            case StepType.AddTime:
+                text += ": " + property.FindPropertyRelative("timeSkipped").floatValue + " minutes";
+                break;
+            case StepType.GiveItem:
+                text += ": " + property.FindPropertyRelative("itemAmount").intValue + " " + property.FindPropertyRelative("item").objectReferenceValue;
+                break;
+            case StepType.TakeItem:
+                text += ": " + property.FindPropertyRelative("itemAmount").intValue + " " + property.FindPropertyRelative("item").objectReferenceValue;
+                break;
         }
         return text;
     }

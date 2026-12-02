@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bait
   DisplayName: Worm
   sprite: {fileID: 0}
+  stackable: 1

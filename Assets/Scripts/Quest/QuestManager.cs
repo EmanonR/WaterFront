@@ -64,7 +64,7 @@ public class QuestManager : MonoBehaviour
                     counter++;
             }
 
-            int inBag = Inventory.Instance.GetAmount(item).Count;
+            int inBag = Inventory.Instance.CountOf(item);
 
             if (inBag < counter)
                 return false;

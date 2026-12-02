@@ -35,7 +35,7 @@ MonoBehaviour:
       - You dig for a few minutes
     choices: []
     waitSeconds: 0
-    timeSkipped: 0
+    timeSkipped: 30
     loadSceneInd: 0
     item: {fileID: 0}
     itemSize: 0
