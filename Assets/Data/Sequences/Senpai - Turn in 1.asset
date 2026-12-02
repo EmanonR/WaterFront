@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 464457afb742ae246a5a9090f845080e, type: 3}
+  m_Name: Senpai - Turn in 1
+  m_EditorClassIdentifier: Assembly-CSharp::Sequence
+  steps:
+  - stepType: 3
+    dialogue: []
+    choices: []
+    waitSeconds: 0
+    loadSceneInd: 0
+    quest: {fileID: 11400000, guid: 0f9d56fdde1b01d429c95f14285e44c0, type: 2}
+    questTurnInSuccess: {fileID: 11400000, guid: da168c00f68673547bad37a0d923fee8, type: 2}
+    questTurnInFail: {fileID: 11400000, guid: d91a783a833e1234982ce67b74c45d64, type: 2}

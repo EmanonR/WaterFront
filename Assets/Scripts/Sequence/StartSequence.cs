@@ -4,6 +4,7 @@ public class StartSequence : MonoBehaviour
 {
     public Sequence sequence;
 
+    [SerializeField] bool runOnce = true;
     [SerializeField] bool autoRun;
 
     public bool canRun = true;
@@ -22,7 +23,8 @@ public class StartSequence : MonoBehaviour
         if (!canRun)
             return;
 
-        canRun = false;
+        if (runOnce)
+            canRun = false;
         SequenceRunner.Instance.Play(sequence);
     }
 }

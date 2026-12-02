@@ -10,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 464457afb742ae246a5a9090f845080e, type: 3}
-  m_Name: Opening Sequence
+  m_Name: Day 1 opening
   m_EditorClassIdentifier: Assembly-CSharp::Sequence
   steps:
-  - stepType: 3
+  - stepType: 5
     dialogue: []
-    conversation: {fileID: 0}
-    quest: {fileID: 0}
+    choices: []
     waitSeconds: 0
     loadSceneInd: 0
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
   - stepType: 0
     dialogue:
     - speakerName: Rival
@@ -41,25 +43,33 @@ MonoBehaviour:
     - speakerName: MC
       lines:
       - (Wait for me, senpai)
-    conversation: {fileID: 11400000, guid: 621664f315bee9b42a535ceda1cbfdf8, type: 2}
+    choices: []
+    waitSeconds: 0
+    loadSceneInd: 0
     quest: {fileID: 0}
-    waitSeconds: 0
-    loadSceneInd: 0
-  - stepType: 1
-    dialogue: []
-    conversation: {fileID: 0}
-    quest: {fileID: 11400000, guid: 0f9d56fdde1b01d429c95f14285e44c0, type: 2}
-    waitSeconds: 0
-    loadSceneInd: 0
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
   - stepType: 2
     dialogue: []
-    conversation: {fileID: 0}
-    quest: {fileID: 0}
+    choices: []
     waitSeconds: 0
     loadSceneInd: 0
-  - stepType: 5
+    quest: {fileID: 11400000, guid: 0f9d56fdde1b01d429c95f14285e44c0, type: 2}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
+  - stepType: 4
     dialogue: []
-    conversation: {fileID: 0}
+    choices: []
+    waitSeconds: 0
+    loadSceneInd: 0
     quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
+  - stepType: 7
+    dialogue: []
+    choices: []
     waitSeconds: 0
     loadSceneInd: 2
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
