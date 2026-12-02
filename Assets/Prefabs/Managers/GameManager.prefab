@@ -825,7 +825,7 @@ PrefabInstance:
     - target: {fileID: 5583562244677768577, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
       propertyPath: questlistParent
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3427421247282337082}
     - target: {fileID: 5583562244677768577, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
       propertyPath: questlistPrefab
       value: 
@@ -833,7 +833,7 @@ PrefabInstance:
     - target: {fileID: 5583562244677768577, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
       propertyPath: questTrackingMenu
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 6674968654115982909}
     - target: {fileID: 6478076641280217917, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.19946
@@ -900,6 +900,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6686653768664199722, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
   m_PrefabInstance: {fileID: 8086667727071771703}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3427421247282337082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6893102298715236621, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
+  m_PrefabInstance: {fileID: 8086667727071771703}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &3654397659251822849 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4795940238956637494, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
@@ -911,3 +916,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffdb23bcf06cce249bc3c7cbc2843c48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &6674968654115982909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3214406661456867850, guid: 52d31678a44e4f64091f3d4c37d88bb9, type: 3}
+  m_PrefabInstance: {fileID: 8086667727071771703}
+  m_PrefabAsset: {fileID: 0}
