@@ -15,10 +15,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Areas/Docks.unity
     guid: e829ad926282d8b468e4fe44a5bfcdfd
   - enabled: 1
-    path: Assets/Scenes/Areas/Meadow.unity
+    path: Assets/Scenes/Areas/Forest Pond.unity
     guid: f7b728a0123724045afb16ea9ea467b2
   - enabled: 1
-    path: Assets/Scenes/Areas/Senpai Area.unity
+    path: Assets/Scenes/Areas/School Entrance.unity
     guid: abee98cc724e6b743a1fd30501872d03
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
