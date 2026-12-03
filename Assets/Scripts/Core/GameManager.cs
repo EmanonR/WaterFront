@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public GameState gameState;
+    public GameState gameState { get; private set; }
 
-    public static event Action OnStateChanged;
+    public static event Action<GameState> OnStateChanged;
 
     public enum GameState
     {
@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
     public void SetState(GameState newState)
     {
         gameState = newState;
+        OnStateChanged?.Invoke(gameState);
     }
 
     public void DestroyMe()
