@@ -19,7 +19,7 @@ public class InventoryUI : MonoBehaviour
 
     private void Update()
     {
-        if (InputManager.Instance.inventoryKey.WasPressedThisFrame())
+        if (InputManager.Instance.inventoryKey.WasPressedThisFrame() && GameManager.Instance.gameState == GameState.FreeRoam)
         {
             on = !on;
 

@@ -26,6 +26,9 @@ public class SequenceRunner : MonoBehaviour
         if (isRunning)
             return;
 
+        if (GameManager.Instance.gameState != GameState.FreeRoam)
+            return;
+
         GameManager.Instance.SetState(GameState.Dialogue);
         isRunning = true;
         StartCoroutine(RunSequence(sequence));

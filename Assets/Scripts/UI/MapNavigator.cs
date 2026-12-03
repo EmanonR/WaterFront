@@ -17,7 +17,7 @@ public class MapNavigator : MonoBehaviour
     {
         if (open) return;
 
-        if (InputManager.Instance.mapKey.WasPressedThisFrame())
+        if (InputManager.Instance.mapKey.WasPressedThisFrame() && GameManager.Instance.gameState == GameState.FreeRoam)
             ToggleMap(true);
     }
 

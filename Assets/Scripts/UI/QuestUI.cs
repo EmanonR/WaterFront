@@ -37,7 +37,7 @@ public class QuestUI : MonoBehaviour
 
     private void Update()
     {
-        if (InputManager.Instance.questMenuKey.WasPressedThisFrame())
+        if (InputManager.Instance.questMenuKey.WasPressedThisFrame() && GameManager.Instance.gameState == GameState.FreeRoam)
             ToggleMenu();
     }
 

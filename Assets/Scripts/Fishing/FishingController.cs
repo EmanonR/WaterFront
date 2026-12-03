@@ -72,6 +72,9 @@ public class FishingController : MonoBehaviour
         if (fishingState != FishingState.Idle) 
             return;
 
+        if (GameManager.Instance.gameState != GameState.FreeRoam)
+            return;
+
         GameManager.Instance.SetState(GameState.Fishing);
 
         print("Cast line!");
