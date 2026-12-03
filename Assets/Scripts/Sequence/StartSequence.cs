@@ -23,8 +23,10 @@ public class StartSequence : MonoBehaviour
         if (!canRun)
             return;
 
-        if (runOnce)
-            canRun = false;
         SequenceRunner.Instance.Play(sequence);
+
+        if (runOnce)
+            if (SequenceRunner.Instance.isRunning)
+                canRun = false;
     }
 }
