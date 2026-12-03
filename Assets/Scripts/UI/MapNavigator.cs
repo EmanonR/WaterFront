@@ -9,7 +9,8 @@ public class MapNavigator : MonoBehaviour
 
     private void Awake()
     {
-        ToggleMap(false);
+        open = false;
+        mapPanel.SetActive(false);
     }
 
     private void Update()
@@ -27,7 +28,7 @@ public class MapNavigator : MonoBehaviour
         else
             GameManager.Instance.SetState(GameState.FreeRoam);
 
-            open = toggle;
+        open = toggle;
         mapPanel.SetActive(toggle);
     }
 

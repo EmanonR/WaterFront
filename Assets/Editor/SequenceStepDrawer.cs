@@ -180,6 +180,6 @@ public class SequenceStepDrawer : PropertyDrawer
     }
     bool HasField(StepType type)
     {
-        return type != StepType.StartClock && type != StepType.StopClock;
+        return type != StepType.StartClock && type != StepType.StopClock && type != StepType.EndGame;
     }
 }

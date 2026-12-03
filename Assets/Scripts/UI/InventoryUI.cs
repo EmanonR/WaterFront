@@ -12,7 +12,9 @@ public class InventoryUI : MonoBehaviour
 
     private void Awake()
     {
-        DisableUI();
+        inventoryObject.SetActive(false);
+
+        ClearUI();
     }
 
     private void Update()
