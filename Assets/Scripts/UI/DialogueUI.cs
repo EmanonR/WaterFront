@@ -48,6 +48,19 @@ public class DialogueUI : MonoBehaviour
 
     void UpdateDialogue(Speaker speaker, string line)
     {
+        CharacterData data = CharacterDataBase.Get(speaker);
+
+        if (data != null)
+        {
+            nameText.color = data.nameColor;
+            dialogueText.color = data.spokenColor;
+        }
+        else
+        {
+            nameText.color = Color.white;
+            dialogueText.color = Color.white;
+        }
+
         dialogueText.text = line;
 
         if (speaker != Speaker.None)
