@@ -141,7 +141,8 @@ public class SequenceStepDrawer : PropertyDrawer
                 SerializedProperty dialogue = property.FindPropertyRelative("dialogue");
                 if (dialogue.arraySize > 0)
                 {
-                    string firstSpeaker = dialogue.GetArrayElementAtIndex(0).FindPropertyRelative("speakerName").stringValue;
+                    SerializedProperty speaker = dialogue.GetArrayElementAtIndex(0).FindPropertyRelative("speaker");
+                    string firstSpeaker = speaker.enumNames[speaker.enumValueIndex];
                     text += ": " + firstSpeaker + " (" + dialogue.arraySize + ")";
                 }
                 break;

@@ -38,7 +38,7 @@ public class SequenceStep
     [System.Serializable]
     public class Dialogue
     {
-        public string speakerName;
+        public Speaker speaker;
         [TextArea(2, 5)]
         public List<string> lines = new();
     }

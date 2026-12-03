@@ -15,12 +15,16 @@ MonoBehaviour:
   steps:
   - stepType: 0
     dialogue:
-    - speakerName: MC
+    - speaker: 1
       lines:
       - Not yet...
     choices: []
     waitSeconds: 0
+    timeSkipped: 0
     loadSceneInd: 0
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}

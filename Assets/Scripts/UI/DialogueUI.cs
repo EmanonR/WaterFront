@@ -46,10 +46,14 @@ public class DialogueUI : MonoBehaviour
         dialoguePanel.SetActive(false);
     }
 
-    void UpdateDialogue(string name, string line)
+    void UpdateDialogue(Speaker speaker, string line)
     {
         dialogueText.text = line;
-        nameText.text = name;
+
+        if (speaker != Speaker.None)
+            nameText.text = speaker.ToString();
+        else
+            nameText.text = "";
     }
 
     void RemoveChoices()

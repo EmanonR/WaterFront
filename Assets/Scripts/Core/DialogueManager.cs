@@ -9,7 +9,7 @@ public static class DialogueManager
 
     public static event Action DialogueStart;
     public static event Action DialogueEnd;
-    public static event Action<string, string> NewLine;
+    public static event Action<Speaker, string> NewLine;
     public static event Action<List<SequenceStep.ChoiceOption>> displayChoices;
     public static int chosenIndex = -1;
     public static event Action ChoiceMade;
@@ -42,7 +42,7 @@ public static class DialogueManager
         {
             foreach (string line in block.lines)
             {
-                lines.Add(new DialogueLine(block.speakerName, line));
+                lines.Add(new DialogueLine(block.speaker, line));
             }
         }
 
@@ -53,7 +53,7 @@ public static class DialogueManager
         }
 
         DialogueStart?.Invoke();
-        NewLine?.Invoke(lines[currentLine].speakerName, lines[currentLine].speakerLine);
+        NewLine?.Invoke(lines[currentLine].speaker, lines[currentLine].speakerLine);
     }
 
     public static void AdvanceDialogue()
@@ -72,7 +72,7 @@ public static class DialogueManager
         }
 
 
-        NewLine?.Invoke(lines[currentLine].speakerName, lines[currentLine].speakerLine);
+        NewLine?.Invoke(lines[currentLine].speaker, lines[currentLine].speakerLine);
     }
 
     public static void EndDialogue()
@@ -85,12 +85,12 @@ public static class DialogueManager
 
     public class DialogueLine
     {
-        public string speakerName;
+        public Speaker speaker;
         public string speakerLine;
 
-        public DialogueLine(string name, string line)
+        public DialogueLine(Speaker aSpeaker, string line)
         {
-            speakerName = name;
+            speaker = aSpeaker;
             speakerLine = line;
         }
     }
