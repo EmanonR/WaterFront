@@ -63,6 +63,8 @@ public class SequenceStepDrawer : PropertyDrawer
                 break;
             case StepType.StopClock:
                 break;
+            case StepType.EndGame:
+                break;
             case StepType.Wait:
                 EditorGUI.PropertyField(line, waitSeconds);
                 break;

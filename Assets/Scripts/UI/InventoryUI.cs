@@ -31,8 +31,9 @@ public class InventoryUI : MonoBehaviour
     void EnableUI()
     {
         inventoryObject.SetActive(true);
+            GameManager.Instance.SetState(GameState.Menu);
 
-        ClearUI();
+            ClearUI();
 
         for (int i = 0; i < inventorySlotCount; i++)
         {
@@ -47,6 +48,7 @@ public class InventoryUI : MonoBehaviour
     }
     void DisableUI()
     {
+        GameManager.Instance.SetState(GameState.FreeRoam);
         inventoryObject.SetActive(false);
 
         ClearUI();

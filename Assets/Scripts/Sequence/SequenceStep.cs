@@ -31,7 +31,8 @@ public class SequenceStep
         LoadScene,
         AddTime,
         GiveItem,
-        TakeItem
+        TakeItem,
+        EndGame
     }
 
 

@@ -72,6 +72,8 @@ public class FishingController : MonoBehaviour
         if (fishingState != FishingState.Idle) 
             return;
 
+        GameManager.Instance.SetState(GameState.Fishing);
+
         print("Cast line!");
         timer = UnityEngine.Random.Range(1f, 2f);
         fishingState = FishingState.Waiting;
@@ -79,15 +81,13 @@ public class FishingController : MonoBehaviour
 
     public void CancelFishing()
     {
+        GameManager.Instance.SetState(GameState.FreeRoam);
+
         print("Ending fish");
         fishingState = FishingState.Idle;
     }
 
-    public void EndFishing(FishFightResult result)
-    {
-        print("Ending fish");
-        fishingState = FishingState.Idle;
-    }
+    public void EndFishing(FishFightResult result) => CancelFishing();
 
     FishSize RollSize()
     {

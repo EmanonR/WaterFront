@@ -78,9 +78,15 @@ public class QuestUI : MonoBehaviour
         questTrackingMenu.SetActive(menuOpen);
 
         if (menuOpen)
+        {
+            GameManager.Instance.SetState(GameState.Menu);
             BuildQuestList();
+        }
         else
+        {
+            GameManager.Instance.SetState(GameState.FreeRoam);
             ClearUI();
+        }
     }
 
     void UpdateText(Quest aQuest)

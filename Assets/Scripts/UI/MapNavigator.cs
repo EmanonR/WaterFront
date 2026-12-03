@@ -22,7 +22,12 @@ public class MapNavigator : MonoBehaviour
 
     public void ToggleMap(bool toggle)
     {
-        open = toggle;
+        if (toggle)
+            GameManager.Instance.SetState(GameState.Menu);
+        else
+            GameManager.Instance.SetState(GameState.FreeRoam);
+
+            open = toggle;
         mapPanel.SetActive(toggle);
     }
 

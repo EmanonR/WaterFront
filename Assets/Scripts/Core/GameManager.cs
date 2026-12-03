@@ -1,20 +1,19 @@
 using System;
 using UnityEngine;
+public enum GameState
+{
+    FreeRoam,
+    Fishing,
+    Dialogue,
+    Menu,
+    Ended
+}
 
 public class GameManager : MonoBehaviour
 {
     public GameState gameState { get; private set; }
 
     public static event Action<GameState> OnStateChanged;
-
-    public enum GameState
-    {
-        FreeRoam, 
-        Fishing, 
-        Dialogue, 
-        Menu, 
-        Ended
-    }
 
     public static GameManager Instance;
 
@@ -27,6 +26,13 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+
+        TimeManager.OnDayEnd += OnDayEnd;
+    }
+
+    private void OnDestroy()
+    {
+        TimeManager.OnDayEnd -= OnDayEnd;
     }
 
     private void Update()
@@ -39,6 +45,8 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+    public void OnDayEnd() => SetState(GameState.Ended);
 
     public void SetState(GameState newState)
     {

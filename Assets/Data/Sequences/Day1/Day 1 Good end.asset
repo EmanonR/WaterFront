@@ -15,34 +15,46 @@ MonoBehaviour:
   steps:
   - stepType: 0
     dialogue:
-    - speakerName: 
+    - speaker: 0
       lines:
       - GOOD END
     choices: []
     waitSeconds: 0
+    timeSkipped: 0
     loadSceneInd: 0
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
   - stepType: 5
     dialogue:
-    - speakerName: 
+    - speaker: 0
       lines:
       - GOOD END
     choices: []
     waitSeconds: 0
+    timeSkipped: 0
     loadSceneInd: 0
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
-  - stepType: 7
+  - stepType: 11
     dialogue:
-    - speakerName: 
+    - speaker: 0
       lines:
       - GOOD END
     choices: []
     waitSeconds: 0
+    timeSkipped: 0
     loadSceneInd: 0
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}

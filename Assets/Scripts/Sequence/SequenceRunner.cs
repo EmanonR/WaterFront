@@ -26,6 +26,7 @@ public class SequenceRunner : MonoBehaviour
         if (isRunning)
             return;
 
+        GameManager.Instance.SetState(GameState.Dialogue);
         isRunning = true;
         StartCoroutine(RunSequence(sequence));
     }
@@ -102,6 +103,12 @@ public class SequenceRunner : MonoBehaviour
                 }
                 break;
 
+            case SequenceStep.StepType.EndGame:
+                GameManager.Instance.SetState(GameState.Ended);
+                SceneManager.LoadScene(0);
+                GameManager.Instance.DestroyMe();
+                break;
+
 
             default:
                 break;
@@ -112,6 +119,8 @@ public class SequenceRunner : MonoBehaviour
     {
         yield return RunSteps(sequence);
         isRunning = false;
+
+        GameManager.Instance.SetState(GameState.FreeRoam);
     }
 
     IEnumerator RunSteps(Sequence sequence)
