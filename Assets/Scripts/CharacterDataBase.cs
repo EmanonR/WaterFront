@@ -5,9 +5,9 @@ public static class CharacterDataBase
 {
     static readonly Dictionary<Speaker, CharacterData> characters = new()
 {
-    { Speaker.MC,     new CharacterData(new Color32(255,143,184,255), Color.white) },
+    { Speaker.MC,     new CharacterData(new Color32(255,36,0,255), Color.white) },
     { Speaker.Senpai, new CharacterData(new Color32(140,180,255,255), Color.white) },
-    { Speaker.Rival, new CharacterData(new Color32(140,180,255,255), Color.white) },
+    { Speaker.Rival, new CharacterData(new Color32(255, 200, 60, 255), Color.white) },
 };
 
 
