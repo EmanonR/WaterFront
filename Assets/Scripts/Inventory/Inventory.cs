@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
+    [System.NonSerialized]
     public InventoryItem baitSlot;
     public List<InventoryItem> items = new();
     public int inventoryLimit = 8;
@@ -25,7 +26,7 @@ public class Inventory : MonoBehaviour
 
     public Bait GetBait()
     {
-        return baitSlot.item as Bait;
+        return baitSlot?.item as Bait;
     }
 
     public void EquipBait(InventoryItem bait)
@@ -47,9 +48,23 @@ public class Inventory : MonoBehaviour
         if (baitSlot == null)
             return;
 
-        if (items.Count < inventoryLimit || items.Contains(baitSlot))
+        if (items.Count < inventoryLimit || FindItem(baitSlot) != null)
         {
             AddItem(baitSlot);
+            baitSlot = null;
+            OnBaitChanged?.Invoke();
+        }
+    }
+
+    public void UseBait()
+    {
+        if (baitSlot == null)
+            return;
+
+        baitSlot.count--;
+
+        if (baitSlot.count <= 0)
+        {
             baitSlot = null;
             OnBaitChanged?.Invoke();
         }
