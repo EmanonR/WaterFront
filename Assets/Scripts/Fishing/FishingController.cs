@@ -56,11 +56,15 @@ public class FishingController : MonoBehaviour
                     }
                 }
 
-                if (candidates == null)
+                if (candidates.Count == 0)
                 {
                     CancelFishing();
                     return;
                 }
+
+                InventoryItem baitSlot = Inventory.Instance.baitSlot;
+
+                Inventory.Instance.EquipBait(new(baitSlot.item as Bait, FishSize.Tiny) { count = baitSlot.count--});
 
                 fight.StartFight(candidates[Random.Range(0, candidates.Count)]);
                 fishingState = FishingState.InFight;

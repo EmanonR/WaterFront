@@ -23,19 +23,38 @@ public class Inventory : MonoBehaviour
         Instance = this;
     }
 
-    public void SetBait(Bait bait, int count)
-    {
-        baitSlot = new(bait, FishSize.Tiny)
-        {
-            count = count
-        };
-
-        OnBaitChanged?.Invoke();
-    }
-
     public Bait GetBait()
     {
         return baitSlot.item as Bait;
+    }
+
+    public void EquipBait(InventoryItem bait)
+    {
+        if (bait.item is not Bait)
+            return;
+
+        RemoveItem(bait);
+
+        if (baitSlot != null)
+            AddItem(baitSlot);
+
+        baitSlot = bait;
+        OnBaitChanged?.Invoke();
+    }
+
+    public void UnEquipBait()
+    {
+        if (baitSlot == null)
+            return;
+
+        bool room = false;
+
+        if (items.Count < inventoryLimit || items.Contains(baitSlot))
+        {
+            AddItem(baitSlot);
+            baitSlot = null;
+            OnBaitChanged?.Invoke();
+        }
     }
 
     public int GetInventoryEmptyCount()
