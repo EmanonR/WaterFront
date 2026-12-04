@@ -47,8 +47,6 @@ public class Inventory : MonoBehaviour
         if (baitSlot == null)
             return;
 
-        bool room = false;
-
         if (items.Count < inventoryLimit || items.Contains(baitSlot))
         {
             AddItem(baitSlot);
