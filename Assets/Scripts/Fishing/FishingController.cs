@@ -50,7 +50,7 @@ public class FishingController : MonoBehaviour
 
                 foreach (Fish fish in AreaInfo.CurrentAreaInfo.fishInArea)
                 {
-                    if (fish.baits.Contains(currentBait))
+                    if (fish.baits.Count == 0 || fish.baits.Contains(currentBait))
                     {
                         candidates.Add(fish);
                     }
