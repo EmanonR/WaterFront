@@ -12,7 +12,8 @@ public class InventorySlot : MonoBehaviour
 
     private void Awake()
     {
-        deleteButton.onClick.AddListener(RemoveItem);
+        if (deleteButton != null)
+            deleteButton.onClick.AddListener(RemoveItem);
     }
 
     private void OnEnable() => UpdateUI();
@@ -35,12 +36,14 @@ public class InventorySlot : MonoBehaviour
         if (myItem == null)
         {
             spriteImage.gameObject.SetActive(false);
-            deleteButton.gameObject.SetActive(false);
+            if (deleteButton != null)
+                deleteButton.gameObject.SetActive(false);
             amountText.text = "";
             return;
         }
 
-        deleteButton.gameObject.SetActive(true);
+        if (deleteButton != null)
+            deleteButton.gameObject.SetActive(true);
         spriteImage.gameObject.SetActive(true);
         spriteImage.sprite = myItem.item.sprite;
 
