@@ -7,8 +7,18 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField] AudioMixer myMixer;
 
+    public static AudioManager Instance;
+
     private void Awake()
     {
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
         UpdateVolumes();
     }
 
