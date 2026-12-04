@@ -2170,7 +2170,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000065427506}
+  m_AnchoredPosition: {x: 0, y: 0.00042121744}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &972913019877344515
@@ -2579,6 +2579,7 @@ MonoBehaviour:
   ShopUIPanel: {fileID: 7354339076898072090}
   productsParent: {fileID: 4843039258594915922}
   productsPrefab: {fileID: 6209647540766001111, guid: cf65604c7e43ff5499e60d9ca0c307fb, type: 3}
+  sellPrefab: {fileID: 6209647540766001111, guid: ebd6a3308897bb84ab6255929cbcaa4a, type: 3}
   shopName: {fileID: 1008629490152618697}
   moneyText: {fileID: 4679615408378513190}
   UIItems: []

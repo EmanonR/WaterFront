@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 5670538453484899673}
   - component: {fileID: 6217305609688718428}
   m_Layer: 5
-  m_Name: ShopSlot
+  m_Name: ShopBuySlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

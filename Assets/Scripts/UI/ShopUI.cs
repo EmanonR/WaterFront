@@ -7,6 +7,7 @@ public class ShopUI : MonoBehaviour
     [SerializeField] GameObject ShopUIPanel;
     [SerializeField] GameObject productsParent;
     [SerializeField] GameObject productsPrefab;
+    [SerializeField] GameObject sellPrefab;
     [SerializeField] TMP_Text shopName;
     [SerializeField] TMP_Text moneyText;
 
