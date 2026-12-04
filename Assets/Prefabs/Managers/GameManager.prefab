@@ -810,7 +810,7 @@ MonoBehaviour:
   on: 0
   gridParent: {fileID: 4732394016335737417}
   inventorySlots: []
-  baitSlotUI: {fileID: 0}
+  baitSlotUI: {fileID: 1758826362356194221}
 --- !u!1 &1538070972661086794
 GameObject:
   m_ObjectHideFlags: 0
@@ -4769,8 +4769,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8584126068587862487, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
+      propertyPath: deleteButton
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7796566910028342146, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
@@ -4779,3 +4784,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7843838252936313541, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
   m_PrefabInstance: {fileID: 8018776164804641402}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1758826362356194221 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8584126068587862487, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
+  m_PrefabInstance: {fileID: 8018776164804641402}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbf6dec9c15dda8409df468b83011720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
