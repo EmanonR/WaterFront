@@ -6,10 +6,11 @@ public class ShopRunner : MonoBehaviour
 {
     public static bool inShop;
 
-    public static event Action OnShopOpened;
+    public static event Action<ShopContainer, List<ShopItem>> OnShopOpened;
     public static event Action OnShopClosed;
     public static ShopRunner Instance;
 
+    Dictionary<ShopContainer, List<ShopItem>> stock = new();
 
     private void Awake()
     {
@@ -24,9 +25,42 @@ public class ShopRunner : MonoBehaviour
 
     public void OpenShop(ShopContainer shop)
     {
+        if (!stock.ContainsKey(shop))
+        {
+            List<ShopItem> copy = new();
+            foreach (ShopItem s in shop.itemsForSale)
+            {
+                copy.Add(new ShopItem
+                {
+                    item = s.item,
+                    price = s.price,
+                    count = s.count,
+                    unlimited = s.unlimited
+                });
+            }
+            stock.Add(shop, copy);
+        }
+
         inShop = true;
-        OnShopOpened?.Invoke();
+        OnShopOpened?.Invoke(shop, stock[shop]);
     }
+
+    public bool TryBuy(ShopItem entry)
+    {
+        if (Inventory.Instance.GetInventoryEmptyCount() <= 0) 
+            return false;
+
+        if (!entry.unlimited && entry.count <= 0) 
+            return false;
+
+        if (!PlayerStats.RemoveMoney(entry.price)) 
+            return false;
+
+        Inventory.Instance.AddItem(new InventoryItem(entry.item, FishSize.Tiny));
+        if (!entry.unlimited) entry.count--;
+        return true;
+    }
+
 
     public void CloseShop()
     {
