@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
+    public InventoryItem baitSlot;
     public List<InventoryItem> items = new();
     public int inventoryLimit = 8;
 
@@ -17,6 +18,11 @@ public class Inventory : MonoBehaviour
         }
 
         Instance = this;
+    }
+
+    public Bait GetBait()
+    {
+        return baitSlot.item as Bait;
     }
 
     public int GetInventoryEmptyCount()

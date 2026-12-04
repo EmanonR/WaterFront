@@ -1,6 +1,7 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(FishFight))]
 public class FishingController : MonoBehaviour
 {
     public FishingState fishingState;
@@ -37,7 +38,18 @@ public class FishingController : MonoBehaviour
                 Waiting();
                 break;
             case FishingState.StartFight:
-                fight.StartFight(AreaInfo.CurrentAreaInfo.fishInArea[UnityEngine.Random.Range(0, AreaInfo.CurrentAreaInfo.fishInArea.Count)]);
+                Fish chosen = AreaInfo.CurrentAreaInfo.fishInArea[UnityEngine.Random.Range(0, AreaInfo.CurrentAreaInfo.fishInArea.Count)];
+                List<Fish> candidates = new();
+
+                foreach (Fish fish in AreaInfo.CurrentAreaInfo.fishInArea)
+                {
+                    if (fish.baits.Contains(Inventory.Instance.GetBait()))
+                    {
+                        candidates.Add(fish);
+                    }
+                }
+
+                fight.StartFight(chosen);
                 fishingState = FishingState.InFight;
                 break;
             case FishingState.InFight:
