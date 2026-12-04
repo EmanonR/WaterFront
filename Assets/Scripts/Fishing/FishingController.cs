@@ -38,18 +38,31 @@ public class FishingController : MonoBehaviour
                 Waiting();
                 break;
             case FishingState.StartFight:
-                Fish chosen = AreaInfo.CurrentAreaInfo.fishInArea[UnityEngine.Random.Range(0, AreaInfo.CurrentAreaInfo.fishInArea.Count)];
                 List<Fish> candidates = new();
+
+                Bait currentBait = Inventory.Instance.GetBait();
+
+                if (currentBait == null)
+                {
+                    CancelFishing();
+                    return;
+                }
 
                 foreach (Fish fish in AreaInfo.CurrentAreaInfo.fishInArea)
                 {
-                    if (fish.baits.Contains(Inventory.Instance.GetBait()))
+                    if (fish.baits.Contains(currentBait))
                     {
                         candidates.Add(fish);
                     }
                 }
 
-                fight.StartFight(chosen);
+                if (candidates == null)
+                {
+                    CancelFishing();
+                    return;
+                }
+
+                fight.StartFight(candidates[Random.Range(0, candidates.Count)]);
                 fishingState = FishingState.InFight;
                 break;
             case FishingState.InFight:

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,8 @@ public class Inventory : MonoBehaviour
     public InventoryItem baitSlot;
     public List<InventoryItem> items = new();
     public int inventoryLimit = 8;
+
+    public static event Action OnBaitChanged;
 
     public static Inventory Instance;
 
@@ -18,6 +21,16 @@ public class Inventory : MonoBehaviour
         }
 
         Instance = this;
+    }
+
+    public void SetBait(Bait bait, int count)
+    {
+        baitSlot = new(bait, FishSize.Tiny)
+        {
+            count = count
+        };
+
+        OnBaitChanged?.Invoke();
     }
 
     public Bait GetBait()
