@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InventoryUI : MonoBehaviour
 {
@@ -8,13 +9,19 @@ public class InventoryUI : MonoBehaviour
     public bool on;
     public Transform gridParent;
     public List<GameObject> inventorySlots;
-    int inventorySlotCount = 8;
 
     private void Awake()
     {
         inventoryObject.SetActive(false);
 
         ClearUI();
+
+        Inventory.OnBaitChanged += BuildUI;
+    }
+
+    private void OnDestroy()
+    {
+        Inventory.OnBaitChanged -= BuildUI;
     }
 
     private void Update()
@@ -35,19 +42,31 @@ public class InventoryUI : MonoBehaviour
         inventoryObject.SetActive(true);
             GameManager.Instance.SetState(GameState.Menu);
 
-            ClearUI();
+        BuildUI();
+    }
 
-        for (int i = 0; i < inventorySlotCount; i++)
+    void BuildUI()
+    {
+        ClearUI();
+
+        for (int i = 0; i < Inventory.Instance.inventoryLimit; i++)
         {
             InventoryItem item = null;
             if (i < Inventory.Instance.items.Count)
                 item = Inventory.Instance.items[i];
 
             GameObject slot = Instantiate(inventorySlotPrefab, gridParent);
-            slot.GetComponent<InventorySlot>().SetItem(item);
+
+            InventorySlot inSlot = slot.GetComponent<InventorySlot>();
+            inSlot.SetItem(item);
+
+            if (item != null && item.item is Bait)
+                inSlot.spriteImage.GetComponent<Button>().onClick.AddListener(() => Inventory.Instance.EquipBait(item));
+
             inventorySlots.Add(slot);
         }
     }
+
     void DisableUI()
     {
         GameManager.Instance.SetState(GameState.FreeRoam);

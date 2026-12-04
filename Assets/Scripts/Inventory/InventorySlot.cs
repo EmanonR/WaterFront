@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class InventorySlot : MonoBehaviour
 {
-    [SerializeField] Image spriteImage;
+    public Image spriteImage;
     [SerializeField] Button deleteButton;
     [SerializeField] TMP_Text amountText;
 

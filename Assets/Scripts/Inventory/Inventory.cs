@@ -64,10 +64,9 @@ public class Inventory : MonoBehaviour
         baitSlot.count--;
 
         if (baitSlot.count <= 0)
-        {
             baitSlot = null;
-            OnBaitChanged?.Invoke();
-        }
+
+        OnBaitChanged?.Invoke();
     }
 
     public int GetInventoryEmptyCount()
