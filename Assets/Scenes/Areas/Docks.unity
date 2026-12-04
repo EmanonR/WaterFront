@@ -400,6 +400,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4904441088091162229, guid: a87e9794601933a48aecb9e90078e734, type: 3}
+      propertyPath: productsPrefab
+      value: 
+      objectReference: {fileID: 6209647540766001111, guid: cf65604c7e43ff5499e60d9ca0c307fb, type: 3}
     - target: {fileID: 5102334270807337227, guid: a87e9794601933a48aecb9e90078e734, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0

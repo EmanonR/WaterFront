@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 public class ShopUI : MonoBehaviour
 {
@@ -16,14 +17,14 @@ public class ShopUI : MonoBehaviour
     {
         ShopUIPanel.SetActive(false);
 
-        ShopRunner.OnShopOpened += ShopShop;
+        ShopRunner.OnShopOpened += ShowShop;
         ShopRunner.OnShopClosed += HideShop;
         PlayerStats.OnMoneyChanged += UpdateMoneyUI;
     }
 
     private void OnDestroy()
     {
-        ShopRunner.OnShopOpened -= ShopShop;
+        ShopRunner.OnShopOpened -= ShowShop;
         ShopRunner.OnShopClosed -= HideShop;
         PlayerStats.OnMoneyChanged -= UpdateMoneyUI;
     }
@@ -34,15 +35,21 @@ public class ShopUI : MonoBehaviour
         moneyText.text = "Cash: " + amount.ToString();
     }
 
-    void ShopShop(ShopContainer container, List<ShopItem> items)
+    void ShowShop(ShopContainer container, List<ShopItem> items)
     {
+        ShopUIPanel.SetActive(true);
         shopName.text = container.shopName;
         UpdateMoneyUI(PlayerStats.money);
 
         BuildUI(container, items);
     }
 
-    void HideShop() => ClearUI();
+    void HideShop()
+    {
+        ShopUIPanel.SetActive(false);
+
+        ClearUI();
+    }
 
     void BuildUI(ShopContainer container, List<ShopItem> items)
     {
