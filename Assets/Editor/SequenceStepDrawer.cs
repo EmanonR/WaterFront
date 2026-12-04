@@ -25,6 +25,7 @@ public class SequenceStepDrawer : PropertyDrawer
         SerializedProperty itemSize = property.FindPropertyRelative("itemSize");
         SerializedProperty itemAmount = property.FindPropertyRelative("itemAmount");
         SerializedProperty timeSkipped = property.FindPropertyRelative("timeSkipped");
+        SerializedProperty shop = property.FindPropertyRelative("shop");
 
         var type = (StepType)stepType.enumValueIndex;
 
@@ -85,6 +86,9 @@ public class SequenceStepDrawer : PropertyDrawer
                 EditorGUI.PropertyField(line, item);
                 line.y += step;
                 EditorGUI.PropertyField(line, itemAmount);
+                break;
+            case StepType.OpenShop:
+                EditorGUI.PropertyField(line, shop);
                 break;
             default:
                 break;

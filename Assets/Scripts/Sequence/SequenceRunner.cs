@@ -112,6 +112,10 @@ public class SequenceRunner : MonoBehaviour
                 GameManager.Instance.DestroyMe();
                 break;
 
+            case SequenceStep.StepType.OpenShop:
+                ShopRunner.Instance.OpenShop(step.shop);
+                yield return new WaitUntil(() => !ShopRunner.inShop);
+                break;
 
             default:
                 break;

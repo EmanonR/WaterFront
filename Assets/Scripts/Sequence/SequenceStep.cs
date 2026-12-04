@@ -33,7 +33,8 @@ public class SequenceStep
         AddTime,
         GiveItem,
         TakeItem,
-        EndGame
+        EndGame,
+        OpenShop
     }
 
 
