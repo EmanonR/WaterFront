@@ -15,6 +15,11 @@ public class MoneyUI : MonoBehaviour
         PlayerStats.OnMoneyChanged -= UpdateUI;
     }
 
+    private void Start()
+    {
+        UpdateUI(PlayerStats.money);
+    }
+
     void UpdateUI(int count)
     {
         moneyText.text = "Cash: " + count.ToString();

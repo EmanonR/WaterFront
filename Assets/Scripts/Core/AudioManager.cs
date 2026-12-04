@@ -18,7 +18,10 @@ public class AudioManager : MonoBehaviour
         }
 
         Instance = this;
+    }
 
+    private void Start()
+    {
         UpdateVolumes();
     }
 
