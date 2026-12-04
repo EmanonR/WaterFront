@@ -810,6 +810,7 @@ MonoBehaviour:
   on: 0
   gridParent: {fileID: 4732394016335737417}
   inventorySlots: []
+  baitSlotUI: {fileID: 0}
 --- !u!1 &1538070972661086794
 GameObject:
   m_ObjectHideFlags: 0
@@ -4683,6 +4684,10 @@ PrefabInstance:
     - target: {fileID: 7520126657294409558, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
       propertyPath: m_Name
       value: InventorySlot
+      objectReference: {fileID: 0}
+    - target: {fileID: 7796566910028342146, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7843838252936313541, guid: c3785be49cea32944b68f4d327a3e258, type: 3}
       propertyPath: m_Pivot.x

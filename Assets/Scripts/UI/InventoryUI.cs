@@ -9,6 +9,7 @@ public class InventoryUI : MonoBehaviour
     public bool on;
     public Transform gridParent;
     public List<GameObject> inventorySlots;
+    public InventorySlot baitSlotUI;
 
     private void Awake()
     {
@@ -47,6 +48,8 @@ public class InventoryUI : MonoBehaviour
 
     void BuildUI()
     {
+        if (!on) return;
+
         ClearUI();
 
         for (int i = 0; i < Inventory.Instance.inventoryLimit; i++)
@@ -65,6 +68,8 @@ public class InventoryUI : MonoBehaviour
 
             inventorySlots.Add(slot);
         }
+
+        baitSlotUI.SetItem(Inventory.Instance.baitSlot);
     }
 
     void DisableUI()
