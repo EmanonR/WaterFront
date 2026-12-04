@@ -59,16 +59,19 @@ public class ShopRunner : MonoBehaviour
 
     public bool TryBuy(ShopItem entry)
     {
-        if (Inventory.Instance.GetInventoryEmptyCount() <= 0) 
+        if (!entry.unlimited && entry.count <= 0)
             return false;
 
-        if (!entry.unlimited && entry.count <= 0) 
+        InventoryItem newItem = new(entry.item, FishSize.Tiny);
+
+        bool stacks = entry.item.stackable && Inventory.Instance.FindItem(newItem) != null;
+        if (!stacks && Inventory.Instance.GetInventoryEmptyCount() <= 0)
             return false;
 
-        if (!PlayerStats.RemoveMoney(entry.price)) 
+        if (!PlayerStats.RemoveMoney(entry.price))
             return false;
 
-        Inventory.Instance.AddItem(new InventoryItem(entry.item, FishSize.Tiny));
+        Inventory.Instance.AddItem(newItem);
         if (!entry.unlimited) entry.count--;
 
         OnItemBought?.Invoke(currentStock);
