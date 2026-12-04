@@ -18,6 +18,7 @@ public class SequenceStep
     public Quest quest;
     public Sequence questTurnInSuccess;
     public Sequence questTurnInFail;
+    public ShopContainer shop;
 
     public enum StepType
     {
