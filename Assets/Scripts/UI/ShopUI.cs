@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using static UnityEditor.Progress;
 
 public class ShopUI : MonoBehaviour
 {
@@ -19,6 +18,7 @@ public class ShopUI : MonoBehaviour
 
         ShopRunner.OnShopOpened += ShowShop;
         ShopRunner.OnShopClosed += HideShop;
+        ShopRunner.OnItemBought += BuildUI;
         PlayerStats.OnMoneyChanged += UpdateMoneyUI;
     }
 
@@ -26,7 +26,8 @@ public class ShopUI : MonoBehaviour
     {
         ShopRunner.OnShopOpened -= ShowShop;
         ShopRunner.OnShopClosed -= HideShop;
-        PlayerStats.OnMoneyChanged -= UpdateMoneyUI;
+        ShopRunner.OnMoneyChanged -= BuildUI;
+        PlayerStats.OnItemBought -= UpdateMoneyUI;
     }
 
 
@@ -41,7 +42,7 @@ public class ShopUI : MonoBehaviour
         shopName.text = container.shopName;
         UpdateMoneyUI(PlayerStats.money);
 
-        BuildUI(container, items);
+        BuildUI(items);
     }
 
     void HideShop()
@@ -51,11 +52,20 @@ public class ShopUI : MonoBehaviour
         ClearUI();
     }
 
-    void BuildUI(ShopContainer container, List<ShopItem> items)
+    void BuildUI(List<ShopItem> items)
     {
         ClearUI();
-        //Do and create
-        //Add at end
+
+        foreach (ShopItem item in items)
+        {
+            //Do and create
+            GameObject obj = Instantiate(productsPrefab, productsParent.transform);
+
+            obj.GetComponent<ShopSlot>().SetUpSlot(item);
+
+            //Add at end
+            UIItems.Add(obj);
+        }
     }
 
     void ClearUI()

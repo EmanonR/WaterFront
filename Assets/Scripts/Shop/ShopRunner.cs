@@ -8,6 +8,8 @@ public class ShopRunner : MonoBehaviour
 
     public static event Action<ShopContainer, List<ShopItem>> OnShopOpened;
     public static event Action OnShopClosed;
+    public static event Action<List<ShopItem>> OnItemBought;
+
     public static ShopRunner Instance;
 
     Dictionary<ShopContainer, List<ShopItem>> stock = new();
@@ -58,6 +60,8 @@ public class ShopRunner : MonoBehaviour
 
         Inventory.Instance.AddItem(new InventoryItem(entry.item, FishSize.Tiny));
         if (!entry.unlimited) entry.count--;
+
+        OnItemBought?.Invoke();
         return true;
     }
 
