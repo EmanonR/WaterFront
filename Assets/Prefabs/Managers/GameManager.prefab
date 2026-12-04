@@ -2242,6 +2242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b171a51fbb4c5b649921ae18824cb64d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  ShopUIPanel: {fileID: 7354339076898072090}
   productsParent: {fileID: 4843039258594915922}
   productsPrefab: {fileID: 0}
   shopName: {fileID: 1008629490152618697}
@@ -4435,7 +4436,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.5943396, g: 0.5943396, b: 0.5943396, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
