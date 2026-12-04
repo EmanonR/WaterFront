@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da25ee6f57047514d9fee12a1fbb2ed8, type: 3}
   m_Name: OldMan Shop
   m_EditorClassIdentifier: Assembly-CSharp::ShopContainer
+  shopName: An old mans findings
   itemsForSale:
-  - shopName: An old mans findings
-    item: {fileID: 11400000, guid: 9fb486a17039784449ef36dd12eb1d52, type: 2}
+  - item: {fileID: 11400000, guid: 9fb486a17039784449ef36dd12eb1d52, type: 2}
     price: 25
     count: 0
     unlimited: 1
