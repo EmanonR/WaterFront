@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName ="New Shop", menuName = "Shop")]
 public class ShopContainer : ScriptableObject
 {
+    public string shopName;
     public List<ShopItem> itemsForSale = new();
 }
 
