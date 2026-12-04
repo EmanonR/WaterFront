@@ -26,8 +26,8 @@ public class ShopUI : MonoBehaviour
     {
         ShopRunner.OnShopOpened -= ShowShop;
         ShopRunner.OnShopClosed -= HideShop;
-        ShopRunner.OnMoneyChanged -= BuildUI;
-        PlayerStats.OnItemBought -= UpdateMoneyUI;
+        ShopRunner.OnItemBought -= BuildUI;
+        PlayerStats.OnMoneyChanged -= UpdateMoneyUI;
     }
 
 

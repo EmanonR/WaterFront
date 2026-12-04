@@ -6,13 +6,15 @@ public class ShopRunner : MonoBehaviour
 {
     public static bool inShop;
 
+    Dictionary<ShopContainer, List<ShopItem>> stock = new();
+    List<ShopItem> currentStock;
+
     public static event Action<ShopContainer, List<ShopItem>> OnShopOpened;
     public static event Action OnShopClosed;
     public static event Action<List<ShopItem>> OnItemBought;
 
     public static ShopRunner Instance;
 
-    Dictionary<ShopContainer, List<ShopItem>> stock = new();
 
     private void Awake()
     {
@@ -44,7 +46,15 @@ public class ShopRunner : MonoBehaviour
         }
 
         inShop = true;
+
+        currentStock = stock[shop];
+
         OnShopOpened?.Invoke(shop, stock[shop]);
+    }
+    public void CloseShop()
+    {
+        inShop = false;
+        OnShopClosed?.Invoke();
     }
 
     public bool TryBuy(ShopItem entry)
@@ -61,14 +71,7 @@ public class ShopRunner : MonoBehaviour
         Inventory.Instance.AddItem(new InventoryItem(entry.item, FishSize.Tiny));
         if (!entry.unlimited) entry.count--;
 
-        OnItemBought?.Invoke();
+        OnItemBought?.Invoke(currentStock);
         return true;
-    }
-
-
-    public void CloseShop()
-    {
-        inShop = false;
-        OnShopClosed?.Invoke();
     }
 }

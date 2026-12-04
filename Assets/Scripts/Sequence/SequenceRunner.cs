@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +7,7 @@ public class SequenceRunner : MonoBehaviour
 {
     public static SequenceRunner Instance;
     public bool isRunning { get; private set; }
+
 
     private void Awake()
     {
