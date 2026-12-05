@@ -13,6 +13,8 @@ public class ShopUI : MonoBehaviour
 
     public List<GameObject> UIItems = new();
 
+    bool inBuy;
+
     private void Awake()
     {
         ShopUIPanel.SetActive(false);
@@ -60,7 +62,7 @@ public class ShopUI : MonoBehaviour
         foreach (ShopItem item in items)
         {
             //Do and create
-            GameObject obj = Instantiate(productsPrefab, productsParent.transform);
+            GameObject obj = Instantiate(inBuy ? productsPrefab : sellPrefab, productsParent.transform);
 
             obj.GetComponent<ShopSlot>().SetUpSlot(item);
 
@@ -72,10 +74,20 @@ public class ShopUI : MonoBehaviour
     void ClearUI()
     {
         foreach (var item in UIItems)
-        {
             Destroy(item);
-        }
 
         UIItems.Clear();
+    }
+
+    public void ShowBuy()
+    {
+        inBuy = true;
+        ClearUI();
+    }
+
+    public void ShowSell()
+    {
+        inBuy = false;
+        ClearUI();
     }
 }
