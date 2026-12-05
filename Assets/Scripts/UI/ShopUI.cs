@@ -13,7 +13,8 @@ public class ShopUI : MonoBehaviour
 
     public List<GameObject> UIItems = new();
 
-    bool inBuy;
+    bool inBuy = true;
+    List<ShopItem> currentStock;
 
     private void Awake()
     {
@@ -21,7 +22,7 @@ public class ShopUI : MonoBehaviour
 
         ShopRunner.OnShopOpened += ShowShop;
         ShopRunner.OnShopClosed += HideShop;
-        ShopRunner.OnItemBought += BuildUI;
+        ShopRunner.OnShopChanged += Refresh;
         PlayerStats.OnMoneyChanged += UpdateMoneyUI;
     }
 
@@ -29,7 +30,7 @@ public class ShopUI : MonoBehaviour
     {
         ShopRunner.OnShopOpened -= ShowShop;
         ShopRunner.OnShopClosed -= HideShop;
-        ShopRunner.OnItemBought -= BuildUI;
+        ShopRunner.OnShopChanged -= Refresh;
         PlayerStats.OnMoneyChanged -= UpdateMoneyUI;
     }
 
@@ -41,32 +42,49 @@ public class ShopUI : MonoBehaviour
 
     void ShowShop(ShopContainer container, List<ShopItem> items)
     {
+        currentStock = items;
         ShopUIPanel.SetActive(true);
         shopName.text = container.shopName;
         UpdateMoneyUI(PlayerStats.money);
 
-        BuildUI(items);
+        ShowBuy();
     }
 
     void HideShop()
     {
         ShopUIPanel.SetActive(false);
-
         ClearUI();
     }
 
-    void BuildUI(List<ShopItem> items)
+    void Refresh()
+    {
+        if (inBuy) BuildBuyUI();
+        else BuildSellUI();
+    }
+
+    void BuildBuyUI()
     {
         ClearUI();
 
-        foreach (ShopItem item in items)
+        foreach (ShopItem item in currentStock)
         {
-            //Do and create
-            GameObject obj = Instantiate(inBuy ? productsPrefab : sellPrefab, productsParent.transform);
-
+            GameObject obj = Instantiate(productsPrefab, productsParent.transform);
             obj.GetComponent<ShopSlot>().SetUpSlot(item);
+            UIItems.Add(obj);
+        }
+    }
 
-            //Add at end
+    void BuildSellUI()
+    {
+        ClearUI();
+
+        foreach (InventoryItem item in Inventory.Instance.items)
+        {
+            if (item.item is not Fish)
+                continue;
+
+            GameObject obj = Instantiate(sellPrefab, productsParent.transform);
+            obj.GetComponent<ShopSellSlot>().SetUpSlot(item);
             UIItems.Add(obj);
         }
     }
@@ -82,12 +100,12 @@ public class ShopUI : MonoBehaviour
     public void ShowBuy()
     {
         inBuy = true;
-        ClearUI();
+        BuildBuyUI();
     }
 
     public void ShowSell()
     {
         inBuy = false;
-        ClearUI();
+        BuildSellUI();
     }
 }

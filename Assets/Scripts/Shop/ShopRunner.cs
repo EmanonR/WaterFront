@@ -11,8 +11,7 @@ public class ShopRunner : MonoBehaviour
 
     public static event Action<ShopContainer, List<ShopItem>> OnShopOpened;
     public static event Action OnShopClosed;
-    public static event Action<List<ShopItem>> OnItemBought;
-
+    public static event Action OnShopChanged;
     public static ShopRunner Instance;
 
 
@@ -74,7 +73,14 @@ public class ShopRunner : MonoBehaviour
         Inventory.Instance.AddItem(newItem);
         if (!entry.unlimited) entry.count--;
 
-        OnItemBought?.Invoke(currentStock);
+        OnShopChanged?.Invoke();
         return true;
+    }
+
+    public void Sell(InventoryItem item)
+    {
+        PlayerStats.AddMoney(item.GetValue());
+        Inventory.Instance.RemoveItem(item);
+        OnShopChanged?.Invoke();
     }
 }
