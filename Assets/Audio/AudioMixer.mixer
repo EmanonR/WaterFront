@@ -70,6 +70,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -2756172768052319061}
+  - {fileID: -2249360095913920318}
   m_UserColorIndex: 1
   m_Mute: 0
   m_Solo: 0
@@ -85,6 +86,26 @@ AudioMixerEffectController:
   m_EffectName: Attenuation
   m_MixLevel: cd2a372fcdd5edb469eeadbf09e89fbf
   m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &-2249360095913920318
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 5fb113ed6e62a8847b805353cbb8786d
+  m_EffectName: Normalize
+  m_MixLevel: 4c71dafcb3257924abe86cdbea34f853
+  m_Parameters:
+  - m_ParameterName: Fade in time
+    m_GUID: 49cf64c9a7688ba40bf78e0ca7619807
+  - m_ParameterName: Lowest volume
+    m_GUID: a3a34812f16c05f4e956186048521c63
+  - m_ParameterName: Maximum amp
+    m_GUID: df43ad074e1ad554bb60b744b297071a
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
@@ -197,6 +218,9 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: ad78672f30e71584e98e22344eadd753
   m_FloatValues:
+    f12ffb17ab5966d41ae1fea40a31f8b6: 0
+    f4c6d2f8a76de634482cadcd035673f7: 1000
+    49cf64c9a7688ba40bf78e0ca7619807: 1000
     d380b5ace39c09e4eb84ff88289b55f4: 0
   m_TransitionOverrides: {}
 --- !u!244 &224030062597081897
@@ -210,6 +234,26 @@ AudioMixerEffectController:
   m_EffectName: Attenuation
   m_MixLevel: 013faab87bc360640b77228c8823c7bd
   m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &2145451247750574751
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 3747088f43421104280c7a2cf209f14f
+  m_EffectName: Normalize
+  m_MixLevel: fabf24221ce08b543a240edf7bf3e1a9
+  m_Parameters:
+  - m_ParameterName: Fade in time
+    m_GUID: f4c6d2f8a76de634482cadcd035673f7
+  - m_ParameterName: Lowest volume
+    m_GUID: aedd82afddd2ab646b0183bc15870083
+  - m_ParameterName: Maximum amp
+    m_GUID: 1c0be072ad225944fb9529c84323e7f8
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
@@ -310,6 +354,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 8988809867962104665}
+  - {fileID: 2145451247750574751}
   m_UserColorIndex: 1
   m_Mute: 0
   m_Solo: 0
