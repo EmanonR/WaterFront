@@ -26,6 +26,7 @@ public class SequenceStepDrawer : PropertyDrawer
         SerializedProperty itemAmount = property.FindPropertyRelative("itemAmount");
         SerializedProperty timeSkipped = property.FindPropertyRelative("timeSkipped");
         SerializedProperty shop = property.FindPropertyRelative("shop");
+        SerializedProperty cgSprite = property.FindPropertyRelative("cgSprite");
 
         var type = (StepType)stepType.enumValueIndex;
 
@@ -90,6 +91,14 @@ public class SequenceStepDrawer : PropertyDrawer
             case StepType.OpenShop:
                 EditorGUI.PropertyField(line, shop);
                 break;
+
+            case StepType.ShowCG:
+                EditorGUI.PropertyField(line, cgSprite);
+                break;
+
+            case StepType.HideCG:
+                break;
+
             default:
                 break;
         }
@@ -184,6 +193,6 @@ public class SequenceStepDrawer : PropertyDrawer
     }
     bool HasField(StepType type)
     {
-        return type != StepType.StartClock && type != StepType.StopClock && type != StepType.EndGame;
+        return type != StepType.StartClock && type != StepType.StopClock && type != StepType.EndGame && type != StepType.HideCG;
     }
 }

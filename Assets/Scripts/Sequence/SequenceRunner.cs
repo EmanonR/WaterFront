@@ -118,6 +118,14 @@ public class SequenceRunner : MonoBehaviour
                 yield return new WaitUntil(() => !ShopRunner.inShop);
                 break;
 
+            case SequenceStep.StepType.ShowCG:
+                CGUI.Instace.Show(step.cgSprite);
+                break;
+
+            case SequenceStep.StepType.HideCG:
+                CGUI.Instace.Hide();
+                break;
+
             default:
                 break;
         }
@@ -135,5 +143,8 @@ public class SequenceRunner : MonoBehaviour
     {
         foreach (var step in sequence.steps)
             yield return RunStep(step);
+
+
+        CGUI.Instace.Hide();
     }
 }

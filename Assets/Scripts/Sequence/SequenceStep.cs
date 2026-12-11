@@ -18,7 +18,9 @@ public class SequenceStep
     public Quest quest;
     public Sequence questTurnInSuccess;
     public Sequence questTurnInFail;
-    public ShopContainer shop;
+    public ShopContainer shop; 
+    
+    public Sprite cgSprite;
 
     public enum StepType
     {
@@ -34,7 +36,9 @@ public class SequenceStep
         GiveItem,
         TakeItem,
         EndGame,
-        OpenShop
+        OpenShop,
+        ShowCG,
+        HideCG
     }
 
 

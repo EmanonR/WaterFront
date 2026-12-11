@@ -25,6 +25,22 @@ MonoBehaviour:
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 0}
+  - stepType: 13
+    dialogue: []
+    choices: []
+    waitSeconds: 0
+    timeSkipped: 0
+    loadSceneInd: 2
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 21300000, guid: 7966ed44ebbcde645a5e6365f4d97dd5, type: 3}
   - stepType: 0
     dialogue:
     - speaker: 3
@@ -35,6 +51,34 @@ MonoBehaviour:
       lines:
       - ...Fish. nom
       - Thank you. you're the best!
+    choices: []
+    waitSeconds: 0
+    timeSkipped: 0
+    loadSceneInd: 0
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 0}
+  - stepType: 13
+    dialogue: []
+    choices: []
+    waitSeconds: 0
+    timeSkipped: 0
+    loadSceneInd: 2
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 21300000, guid: 5ad8baebf3e000b4f87eedb8af62b11e, type: 3}
+  - stepType: 0
+    dialogue:
     - speaker: 1
       lines:
       - (Who is she? Why is she touching him? Why is he SMILIING at her??)
@@ -50,13 +94,29 @@ MonoBehaviour:
     choices: []
     waitSeconds: 0
     timeSkipped: 0
-    loadSceneInd: 0
+    loadSceneInd: 2
     item: {fileID: 0}
     itemSize: 0
     itemAmount: 0
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 0}
+  - stepType: 14
+    dialogue: []
+    choices: []
+    waitSeconds: 0
+    timeSkipped: 0
+    loadSceneInd: 2
+    item: {fileID: 0}
+    itemSize: 0
+    itemAmount: 0
+    quest: {fileID: 0}
+    questTurnInSuccess: {fileID: 0}
+    questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 0}
   - stepType: 2
     dialogue: []
     choices: []
@@ -69,6 +129,8 @@ MonoBehaviour:
     quest: {fileID: 11400000, guid: 0f9d56fdde1b01d429c95f14285e44c0, type: 2}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 0}
   - stepType: 4
     dialogue: []
     choices: []
@@ -81,6 +143,8 @@ MonoBehaviour:
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 0}
   - stepType: 7
     dialogue: []
     choices: []
@@ -93,3 +157,5 @@ MonoBehaviour:
     quest: {fileID: 0}
     questTurnInSuccess: {fileID: 0}
     questTurnInFail: {fileID: 0}
+    shop: {fileID: 0}
+    cgSprite: {fileID: 0}
