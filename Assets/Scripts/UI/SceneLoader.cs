@@ -1,11 +1,11 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
     public void LoadScene(int i)
     {
-        SceneManager.LoadSceneAsync(i);
+        LoadingScreen.Instance.LoadScene(i);
+
         if (GameManager.Instance != null)
             GameManager.Instance.DestroyMe();
     }
